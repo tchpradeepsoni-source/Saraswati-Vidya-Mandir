@@ -1,0 +1,3175 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saraswati Shishu Vidya Mandir Inter College, Intiyathok, Gonda (UP Board)</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Royal Headings), Inter (UI), Noto Sans Devanagari (Hindi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- SheetJS for Real Excel (.xlsx / .csv) Upload & Template Export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+
+  <!-- QRCode.js for Dynamic UPI Payment QR Code -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- jsPDF for Automatic Official PDF Fee Receipt & Marksheet -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Devanagari"', "sans-serif"],
+            royal: ['"Playfair Display"', '"Noto Sans Devanagari"', "serif"],
+          },
+          colors: {
+            ivory: "#fdfbf7",
+            royal: {
+              50: "#fdf2f4",
+              100: "#fce7eb",
+              600: "#9f1239",
+              700: "#881337",
+              800: "#6e0d25",
+              900: "#4a0717",
+              950: "#2e030d",
+            },
+            gold: {
+              100: "#fef9e7",
+              200: "#f9ebc1",
+              300: "#f3d88b",
+              400: "#e6be53",
+              500: "#d4af37",
+              600: "#b58d22",
+              700: "#8f6b15",
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth Ticker Animation */
+    @keyframes tickerMove {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .ticker-track {
+      display: inline-block;
+      white-space: nowrap;
+      animation: tickerMove 28s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+    /* Print Friendly Official Card */
+    @media print {
+      body * { visibility: hidden; }
+      #printable-result-card, #printable-result-card * { visibility: visible; }
+      #printable-result-card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-ivory text-slate-800 font-sans antialiased overflow-x-hidden">
+
+  <!-- ==================== GLOBAL TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-2.5 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ==================== ROYAL TOP UTILITY BAR ==================== -->
+  <div class="bg-royal-950 text-gold-100 border-b border-gold-500/30 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-3 text-gold-200/90">
+        <span class="inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-location-dot text-gold-400"></i>
+          <span data-i18n="top_location">Intiyathok, Gonda (U.P.)</span>
+        </span>
+        <span class="hidden sm:inline text-gold-500/40">|</span>
+        <span class="hidden sm:inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-award text-gold-400"></i>
+          <span data-i18n="top_board">UP Board, Prayagraj Affiliated</span>
+        </span>
+        <span id="cloud-status-pill" class="inline-flex items-center gap-1.5 bg-royal-900 border border-gold-500/30 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-gold-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Live Portal</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- English / Hindi Switch -->
+        <button onclick="toggleLanguage()" id="lang-toggle-btn"
+          class="inline-flex items-center gap-1.5 bg-royal-800 hover:bg-royal-700 text-gold-100 px-3 py-1 rounded-full font-semibold transition cursor-pointer border border-gold-500/40">
+          <i class="fa-solid fa-language text-gold-400"></i>
+          <span id="lang-btn-label">हिंदी में देखें</span>
+        </button>
+
+        <!-- Sidebar Quick Trigger -->
+        <button onclick="toggleSidebar()"
+          class="inline-flex items-center gap-1.5 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-royal-950 px-3.5 py-1 rounded-full font-extrabold transition cursor-pointer shadow-sm">
+          <i class="fa-solid fa-bars-staggered"></i>
+          <span data-i18n="btn_portal_menu">Login & Office</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b-2 border-gold-500/40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- School Logo & Brand -->
+      <a href="#home" class="flex items-center gap-3 min-w-0">
+        <div id="header-logo-wrap" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-royal-800 to-royal-950 border-2 border-gold-400 flex items-center justify-center shrink-0 overflow-hidden shadow-md">
+          <img id="school-logo-img" src="" alt="School Logo" class="hidden w-full h-full object-cover" />
+          <i id="school-logo-fallback" class="fa-solid fa-graduation-cap text-gold-300 text-xl sm:text-2xl"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-royal font-extrabold text-sm sm:text-lg lg:text-xl text-royal-950 leading-tight truncate" data-i18n="school_name">
+            Saraswati Shishu Vidya Mandir Inter College
+          </h1>
+          <p class="text-[11px] sm:text-xs font-semibold text-gold-700 truncate" data-i18n="school_sub">
+            Intiyathok, Gonda • UP Board (Shishu Mandir & Vidya Mandir)
+          </p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-royal-900">
+        <a href="#home" class="px-3 py-2 rounded-xl hover:bg-royal-50 transition" data-i18n="nav_home">Home</a>
+        <a href="#leadership" class="px-3 py-2 rounded-xl hover:bg-royal-50 transition" data-i18n="nav_leadership">Leadership</a>
+        <a href="#result-portal" class="px-3.5 py-2 rounded-xl bg-royal-800 text-gold-200 hover:bg-royal-700 transition font-bold border border-gold-500/40 shadow-sm" data-i18n="nav_result">Result</a>
+        <a href="#faculty" class="px-3 py-2 rounded-xl hover:bg-royal-50 transition" data-i18n="nav_profiles">Teachers</a>
+        <a href="#gallery" class="px-3 py-2 rounded-xl hover:bg-royal-50 transition" data-i18n="nav_gallery">Gallery</a>
+        <a href="#admission" class="px-3 py-2 rounded-xl hover:bg-royal-50 transition" data-i18n="nav_admission">Admission</a>
+      </nav>
+
+      <!-- Sidebar Button -->
+      <button onclick="toggleSidebar()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-royal-900 hover:bg-royal-800 text-gold-200 border border-gold-500/50 shadow-sm transition cursor-pointer font-bold text-xs sm:text-sm" aria-label="Open Sidebar">
+        <i class="fa-solid fa-bars text-gold-400"></i>
+        <span class="hidden sm:inline" data-i18n="btn_sidebar">Portal Sidebar</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== SLIDE-OUT SIDEBAR (STUDENT/TEACHER LOGIN + ADMIN PANEL) ==================== -->
+  <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 z-50 hidden bg-royal-950/70 backdrop-blur-xs"></div>
+  <aside id="royal-sidebar" class="fixed top-0 right-0 z-50 h-full w-80 max-w-[90vw] bg-ivory border-l-2 border-gold-500/60 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Sidebar Header -->
+    <div class="bg-gradient-to-r from-royal-950 via-royal-900 to-royal-800 text-gold-100 px-5 py-4 flex items-center justify-between border-b border-gold-500/40">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gold-400 text-royal-950 flex items-center justify-center font-bold shadow">
+          <i class="fa-solid fa-landmark"></i>
+        </div>
+        <div>
+          <h3 class="font-royal font-bold text-sm text-gold-200">SSVM Digital Office</h3>
+          <p class="text-[10px] text-gold-100/75">Gonda • UP Board Portal</p>
+        </div>
+      </div>
+      <button onclick="toggleSidebar()" class="text-gold-200 hover:text-white p-1.5 cursor-pointer" aria-label="Close Sidebar">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Sidebar Content -->
+    <div class="p-5 flex-1 overflow-y-auto space-y-6">
+      <div class="space-y-3">
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-gold-700 px-1" data-i18n="sidebar_portals">Profile Login & Office Admin</p>
+
+        <!-- Student / Teacher Username-Password Login -->
+        <button onclick="toggleSidebar(); openAuthModal('login');"
+          class="w-full flex items-center gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-royal-800 to-royal-900 hover:from-royal-700 hover:to-royal-800 text-gold-100 border border-gold-500/50 shadow-md transition cursor-pointer text-left">
+          <div class="w-10 h-10 rounded-xl bg-gold-400 text-royal-950 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-id-card text-lg"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="font-extrabold text-sm text-gold-200" data-i18n="btn_id_login">Student / Teacher Login</p>
+            <p class="text-[11px] text-gold-100/80 truncate">Approved Profile, Fees UPI QR & Receipt</p>
+          </div>
+        </button>
+
+        <!-- New Student / Teacher Profile Registration (Admin Approval Required) -->
+        <button onclick="toggleSidebar(); openAuthModal('register');"
+          class="w-full flex items-center gap-3 p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-300 transition cursor-pointer text-left">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-user-plus"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="font-extrabold text-xs text-emerald-900">Create Student / Teacher Profile</p>
+            <p class="text-[10px] text-emerald-700 truncate">Student/Teacher Badge • Admin Approval</p>
+          </div>
+        </button>
+
+        <!-- Admin Panel Button -->
+        <button onclick="toggleSidebar(); openAdminModal();"
+          class="w-full flex items-center gap-3 p-3.5 rounded-2xl bg-white hover:bg-gold-100/70 text-royal-950 border-2 border-gold-400/60 shadow-sm transition cursor-pointer text-left">
+          <div class="w-10 h-10 rounded-xl bg-royal-900 text-gold-300 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-user-shield text-lg"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-extrabold text-sm text-royal-950" data-i18n="btn_admin">Admin Control Panel</p>
+              <span id="sidebar-pending-badge" class="hidden text-[10px] font-extrabold bg-red-600 text-white px-2 py-0.5 rounded-full">0</span>
+            </div>
+            <p class="text-[11px] text-slate-500 truncate">Approve Profiles, Logo, Fees, Excel</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-gold-700 px-1" data-i18n="sidebar_nav">Quick Navigation</p>
+        <a href="#home" onclick="toggleSidebar()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm text-royal-900 hover:bg-royal-50">
+          <i class="fa-solid fa-house text-gold-600 w-5 text-center"></i><span data-i18n="nav_home">Home</span>
+        </a>
+        <a href="#leadership" onclick="toggleSidebar()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm text-royal-900 hover:bg-royal-50">
+          <i class="fa-solid fa-crown text-gold-600 w-5 text-center"></i><span data-i18n="nav_leadership">Leadership</span>
+        </a>
+        <a href="#result-portal" onclick="toggleSidebar()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-bold text-sm bg-gold-100 text-royal-950 border border-gold-400/50">
+          <i class="fa-solid fa-square-poll-vertical text-royal-800 w-5 text-center"></i><span data-i18n="nav_result">Result Portal</span>
+        </a>
+        <a href="#faculty" onclick="toggleSidebar()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm text-royal-900 hover:bg-royal-50">
+          <i class="fa-solid fa-chalkboard-user text-gold-600 w-5 text-center"></i><span data-i18n="nav_profiles">Teachers Directory</span>
+        </a>
+        <a href="#gallery" onclick="toggleSidebar()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm text-royal-900 hover:bg-royal-50">
+          <i class="fa-solid fa-images text-gold-600 w-5 text-center"></i><span data-i18n="nav_gallery">School Gallery</span>
+        </a>
+        <a href="#admission" onclick="toggleSidebar()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm text-royal-900 hover:bg-royal-50">
+          <i class="fa-solid fa-file-pen text-gold-600 w-5 text-center"></i><span data-i18n="nav_admission">Admission Request</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-gold-300/60 bg-white flex items-center justify-between text-xs">
+      <button onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 font-bold text-royal-800 cursor-pointer">
+        <i class="fa-solid fa-language text-gold-600"></i> Switch EN / हिंदी
+      </button>
+      <span class="text-[11px] font-semibold text-slate-400">Admin Verified</span>
+    </div>
+  </aside>
+
+  <!-- ==================== LIVE NOTICE TICKER ==================== -->
+  <div class="bg-royal-900 text-gold-100 border-b border-gold-500/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-3 overflow-hidden">
+      <span class="shrink-0 bg-gold-400 text-royal-950 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md shadow-xs" data-i18n="notice_latest">
+        Latest Notice
+      </span>
+      <div class="overflow-hidden flex-1">
+        <div id="notice-ticker" class="ticker-track text-xs sm:text-sm font-medium text-gold-100"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HERO SECTION + LIVE NOTICE BOARD ==================== -->
+  <section id="home" class="relative bg-gradient-to-br from-royal-950 via-royal-900 to-royal-800 text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-18 grid lg:grid-cols-12 gap-8 items-center">
+      <!-- Hero Left -->
+      <div class="lg:col-span-7 space-y-5">
+        <span class="inline-flex items-center gap-2 bg-royal-800/90 border border-gold-400/50 text-gold-300 text-xs font-bold px-3.5 py-1.5 rounded-full">
+          <i class="fa-solid fa-om text-gold-400"></i>
+          <span data-i18n="hero_motto">सा विद्या या विमुक्तये • Knowledge with Royal Sanskar</span>
+        </span>
+
+        <h2 class="font-royal text-3xl sm:text-5xl font-extrabold leading-tight text-white" data-i18n="hero_title">
+          Saraswati Shishu Vidya Mandir Inter College, Gonda
+        </h2>
+
+        <p class="text-gold-100/90 text-sm sm:text-base leading-relaxed max-w-2xl" data-i18n="hero_desc">
+          Premier UP Board institution in Intiyathok, Gonda offering Nursery to Class 12th education across Shishu Mandir & Vidya Mandir wings — powered with Admin-Approved Student/Teacher Profiles, Instant Online Results, and UPI Fee Payment with Auto PDF Receipts.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#result-portal" class="inline-flex items-center gap-2 bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-royal-950 font-extrabold px-5 py-3 rounded-2xl shadow-lg transition text-sm">
+            <i class="fa-solid fa-square-poll-vertical"></i>
+            <span data-i18n="hero_cta_result">Check Online Result</span>
+          </a>
+          <button onclick="openAuthModal('login')" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-gold-100 border border-gold-400/50 font-bold px-5 py-3 rounded-2xl transition text-sm cursor-pointer">
+            <i class="fa-solid fa-id-card text-gold-400"></i>
+            <span data-i18n="hero_cta_login">Student / Teacher Login</span>
+          </button>
+          <a href="#admission" class="inline-flex items-center gap-2 bg-royal-950/70 hover:bg-royal-950 text-gold-200 border border-gold-500/40 font-bold px-5 py-3 rounded-2xl transition text-sm">
+            <i class="fa-solid fa-file-pen text-gold-400"></i>
+            <span data-i18n="hero_cta_admission">Admission Request</span>
+          </a>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg">
+          <div class="bg-royal-950/60 border border-gold-500/30 rounded-2xl p-3.5 text-center">
+            <p class="font-royal text-xl sm:text-2xl font-extrabold text-gold-300">4,500+</p>
+            <p class="text-[11px] text-gold-100/80 font-semibold" data-i18n="stat_students">Active Students</p>
+          </div>
+          <div class="bg-royal-950/60 border border-gold-500/30 rounded-2xl p-3.5 text-center">
+            <p class="font-royal text-xl sm:text-2xl font-extrabold text-gold-300" id="hero-faculty-count">60+</p>
+            <p class="text-[11px] text-gold-100/80 font-semibold" data-i18n="stat_teachers">Approved Teachers</p>
+          </div>
+          <div class="bg-royal-950/60 border border-gold-500/30 rounded-2xl p-3.5 text-center">
+            <p class="font-royal text-xl sm:text-2xl font-extrabold text-gold-300">98.6%</p>
+            <p class="text-[11px] text-gold-100/80 font-semibold" data-i18n="stat_result">UP Board Result</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Right: Live Notice Board -->
+      <div class="lg:col-span-5">
+        <div class="bg-ivory text-slate-800 rounded-3xl border-2 border-gold-400/70 shadow-2xl overflow-hidden">
+          <div class="bg-gradient-to-r from-royal-900 to-royal-800 text-gold-100 px-5 py-3.5 flex items-center justify-between border-b border-gold-400/40">
+            <h3 class="font-royal font-bold text-base flex items-center gap-2">
+              <i class="fa-solid fa-bullhorn text-gold-400"></i>
+              <span data-i18n="notice_board_title">Notice Board & Circulars</span>
+            </h3>
+            <span class="text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 rounded-full" data-i18n="live_badge">Live</span>
+          </div>
+          <div id="notice-board-list" class="p-4 space-y-2.5 max-h-80 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3 LEADERSHIP SECTIONS ==================== -->
+  <section id="leadership" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-royal-800 bg-gold-100 border border-gold-400/60 px-3.5 py-1 rounded-full mb-2" data-i18n="lead_tag">
+        School Administration
+      </span>
+      <h2 class="font-royal text-3xl sm:text-4xl font-extrabold text-royal-950" data-i18n="lead_title">
+        Our Guiding Leadership
+      </h2>
+      <p class="text-slate-600 text-sm sm:text-base mt-1.5" data-i18n="lead_sub">
+        Manager, Director, and Dedicated Principals for Shishu Mandir & Vidya Mandir.
+      </p>
+    </div>
+
+    <!-- Manager & Director Row -->
+    <div class="grid md:grid-cols-2 gap-6 mb-6">
+      <div class="bg-white rounded-3xl p-6 border-2 border-gold-400/50 shadow-sm hover:shadow-lg transition">
+        <div class="flex items-center gap-4 mb-4">
+          <div id="lead-manager-avatar" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-royal-800 to-royal-950 text-gold-300 ring-2 ring-gold-400 flex items-center justify-center font-royal font-extrabold text-xl shrink-0 overflow-hidden"></div>
+          <div>
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-royal-900 text-gold-300 px-3 py-0.5 rounded-full mb-1" data-i18n="role_manager">Manager (प्रबंधक)</span>
+            <h3 id="lead-manager-name" class="font-royal text-xl font-extrabold text-royal-950"></h3>
+            <p id="lead-manager-qual" class="text-xs font-semibold text-gold-700"></p>
+          </div>
+        </div>
+        <p id="lead-manager-msg" class="text-sm text-slate-600 leading-relaxed italic bg-ivory p-4 rounded-2xl border border-gold-200"></p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 border-2 border-gold-400/50 shadow-sm hover:shadow-lg transition">
+        <div class="flex items-center gap-4 mb-4">
+          <div id="lead-director-avatar" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-royal-800 to-royal-950 text-gold-300 ring-2 ring-gold-400 flex items-center justify-center font-royal font-extrabold text-xl shrink-0 overflow-hidden"></div>
+          <div>
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-royal-900 text-gold-300 px-3 py-0.5 rounded-full mb-1" data-i18n="role_director">Director (निदेशक)</span>
+            <h3 id="lead-director-name" class="font-royal text-xl font-extrabold text-royal-950"></h3>
+            <p id="lead-director-qual" class="text-xs font-semibold text-gold-700"></p>
+          </div>
+        </div>
+        <p id="lead-director-msg" class="text-sm text-slate-600 leading-relaxed italic bg-ivory p-4 rounded-2xl border border-gold-200"></p>
+      </div>
+    </div>
+
+    <!-- Principal Section (2 Sub-Sections: Shishu Mandir & Vidya Mandir) -->
+    <div class="bg-gradient-to-br from-royal-950 via-royal-900 to-royal-800 rounded-3xl p-6 sm:p-8 border-2 border-gold-400/60 shadow-xl text-white">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-gold-500/30">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-gold-400" data-i18n="role_principal_section">Principal's Desk (प्रधानाचार्य विभाग)</span>
+          <h3 class="font-royal text-2xl font-extrabold text-white mt-0.5" data-i18n="principal_both_wings">Shishu Mandir & Vidya Mandir Principals</h3>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-gold-400/20 text-gold-200 border border-gold-400/40 px-3.5 py-1.5 rounded-full w-fit">
+          <i class="fa-solid fa-school text-gold-400"></i> Two Dedicated Wings
+        </span>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-ivory text-slate-800 rounded-2xl p-5 border border-gold-400/60 shadow-md">
+          <div class="flex items-center gap-3.5 mb-3.5">
+            <div id="lead-shishu-avatar" class="w-15 h-15 rounded-2xl bg-amber-100 text-royal-900 ring-2 ring-gold-400 flex items-center justify-center font-royal font-extrabold text-lg shrink-0 overflow-hidden"></div>
+            <div>
+              <span class="inline-block text-[10px] font-extrabold uppercase bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-0.5 rounded-full mb-1" data-i18n="wing_shishu_principal">
+                Shishu Mandir Principal (Nursery – Class 5)
+              </span>
+              <h4 id="lead-shishu-name" class="font-royal text-lg font-extrabold text-royal-950"></h4>
+              <p id="lead-shishu-qual" class="text-xs font-semibold text-gold-700"></p>
+            </div>
+          </div>
+          <p id="lead-shishu-msg" class="text-xs sm:text-sm text-slate-600 leading-relaxed italic"></p>
+        </div>
+
+        <div class="bg-ivory text-slate-800 rounded-2xl p-5 border border-gold-400/60 shadow-md">
+          <div class="flex items-center gap-3.5 mb-3.5">
+            <div id="lead-vidya-avatar" class="w-15 h-15 rounded-2xl bg-royal-100 text-royal-900 ring-2 ring-gold-400 flex items-center justify-center font-royal font-extrabold text-lg shrink-0 overflow-hidden"></div>
+            <div>
+              <span class="inline-block text-[10px] font-extrabold uppercase bg-royal-100 text-royal-900 border border-royal-300 px-2.5 py-0.5 rounded-full mb-1" data-i18n="wing_vidya_principal">
+                Vidya Mandir Principal (Class 6 – Class 12)
+              </span>
+              <h4 id="lead-vidya-name" class="font-royal text-lg font-extrabold text-royal-950"></h4>
+              <p id="lead-vidya-qual" class="text-xs font-semibold text-gold-700"></p>
+            </div>
+          </div>
+          <p id="lead-vidya-msg" class="text-xs sm:text-sm text-slate-600 leading-relaxed italic"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ONLINE RESULT PORTAL ==================== -->
+  <section id="result-portal" class="py-16 px-4 sm:px-6 bg-gradient-to-b from-royal-50/70 to-ivory border-y border-gold-300/60">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-royal-800 bg-gold-100 border border-gold-400/60 px-3.5 py-1 rounded-full mb-2" data-i18n="res_tag">
+          UP Board Annual & Internal Examination
+        </span>
+        <h2 class="font-royal text-3xl sm:text-4xl font-extrabold text-royal-950" data-i18n="res_title">
+          Online Student Result Portal
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-1" data-i18n="res_sub">
+          Enter Class, Section, and Roll Number to view and print your official result card immediately.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-gold-400/60 shadow-lg">
+        <form onsubmit="handleResultSearch(event)" class="grid sm:grid-cols-4 gap-4 items-end">
+          <div>
+            <label class="block text-xs font-bold text-royal-900 mb-1.5" data-i18n="lbl_class">Class</label>
+            <select id="res-class" required class="w-full rounded-xl border border-gold-400/60 bg-ivory px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-royal-700">
+              <option value="5">Class 5 (Shishu Mandir)</option>
+              <option value="8">Class 8 (Vidya Mandir)</option>
+              <option value="10" selected>Class 10 (High School)</option>
+              <option value="12">Class 12 (Intermediate)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-royal-900 mb-1.5" data-i18n="lbl_section">Section</label>
+            <select id="res-section" required class="w-full rounded-xl border border-gold-400/60 bg-ivory px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-royal-700">
+              <option value="A">Section A</option>
+              <option value="B">Section B</option>
+              <option value="C">Section C</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-royal-900 mb-1.5" data-i18n="lbl_roll">Roll Number</label>
+            <input id="res-roll" type="text" required placeholder="e.g. 101" class="w-full rounded-xl border border-gold-400/60 bg-ivory px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-royal-700" />
+          </div>
+          <button type="submit" class="w-full bg-gradient-to-r from-royal-800 to-royal-900 hover:from-royal-700 hover:to-royal-800 text-gold-200 font-extrabold py-2.5 px-5 rounded-xl border border-gold-500/40 shadow-md transition cursor-pointer">
+            <i class="fa-solid fa-magnifying-glass mr-1.5"></i>
+            <span data-i18n="btn_view_result">View Result</span>
+          </button>
+        </form>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+          <span class="font-bold text-royal-900" data-i18n="demo_hint">Quick Demo:</span>
+          <button type="button" onclick="fillDemoResult('10','A','101')" class="px-2.5 py-1 rounded-lg bg-gold-100 hover:bg-gold-200 text-royal-900 font-bold cursor-pointer">Class 10 • A • Roll 101</button>
+          <button type="button" onclick="fillDemoResult('12','A','201')" class="px-2.5 py-1 rounded-lg bg-gold-100 hover:bg-gold-200 text-royal-900 font-bold cursor-pointer">Class 12 • A • Roll 201</button>
+          <button type="button" onclick="fillDemoResult('5','A','501')" class="px-2.5 py-1 rounded-lg bg-gold-100 hover:bg-gold-200 text-royal-900 font-bold cursor-pointer">Class 5 • A • Roll 501</button>
+        </div>
+
+        <div id="result-display-area" class="hidden mt-7"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PUBLIC APPROVED TEACHERS DIRECTORY ==================== -->
+  <section id="faculty" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-royal-800 bg-gold-100 border border-gold-400/60 px-3.5 py-1 rounded-full mb-2" data-i18n="prof_tag">
+          Admin-Approved Faculty Directory
+        </span>
+        <h2 class="font-royal text-3xl sm:text-4xl font-extrabold text-royal-950" data-i18n="prof_title">
+          Our Esteemed Teachers (Acharyas)
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-1" data-i18n="prof_sub">
+          Only Admin-Approved teachers appear here with Teacher Badge. Students & Teachers can register and log in once approved by the school office.
+        </p>
+      </div>
+
+      <div class="relative w-full md:w-72">
+        <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-700 text-sm"></i>
+        <input id="teacher-search-input" type="text" oninput="debouncedRenderTeachers()" placeholder="Search Teacher Name, Subject..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gold-400/60 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-royal-700 shadow-xs" />
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-7 bg-white p-3.5 rounded-2xl border border-gold-400/50 shadow-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-royal-900 text-gold-300 border border-gold-500/40">
+          <i class="fa-solid fa-chalkboard-user text-gold-400"></i>
+          <span>Teacher Badge Verified</span>
+        </span>
+        <select id="teacher-wing-filter" onchange="STATE.publicTeacherPage=1; renderTeachers();"
+          class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-ivory border border-gold-400/50 text-royal-900">
+          <option value="all" data-i18n="wing_all">All Wings</option>
+          <option value="Shishu Mandir">Shishu Mandir</option>
+          <option value="Vidya Mandir">Vidya Mandir</option>
+        </select>
+      </div>
+
+      <button onclick="openAuthModal('register')"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 transition cursor-pointer">
+        <i class="fa-solid fa-user-plus text-emerald-700"></i>
+        <span>New Student / Teacher? Create Profile (Admin Approval)</span>
+        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+      </button>
+    </div>
+
+    <div id="teachers-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    <div id="public-teachers-pagination" class="mt-7 flex items-center justify-center gap-3"></div>
+  </section>
+
+  <!-- ==================== SCHOOL PHOTO GALLERY ==================== -->
+  <section id="gallery" class="py-16 px-4 sm:px-6 bg-royal-950 text-white border-y-2 border-gold-500/40">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-gold-400 bg-royal-900 border border-gold-500/40 px-3.5 py-1 rounded-full mb-2" data-i18n="gal_tag">
+            Campus Tour & Events
+          </span>
+          <h2 class="font-royal text-3xl sm:text-4xl font-extrabold text-white" data-i18n="gal_title">
+            School Photo Gallery
+          </h2>
+          <p class="text-gold-100/80 text-sm sm:text-base mt-1" data-i18n="gal_sub">
+            Explore our classrooms, science labs, morning prayer assembly, sports ground & cultural events.
+          </p>
+        </div>
+        <button onclick="openAdminModal('gallery')" class="w-fit inline-flex items-center gap-2 bg-gold-400 hover:bg-gold-300 text-royal-950 font-extrabold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer">
+          <i class="fa-solid fa-camera"></i> Upload Campus Photos (Admin)
+        </button>
+      </div>
+
+      <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ONLINE ADMISSION REQUEST ==================== -->
+  <section id="admission" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5 space-y-5">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-royal-800 bg-gold-100 border border-gold-400/60 px-3.5 py-1 rounded-full" data-i18n="adm_tag">
+          Admissions Open 2026–27
+        </span>
+        <h2 class="font-royal text-3xl sm:text-4xl font-extrabold text-royal-950" data-i18n="adm_title">
+          Online Admission Request & Office Contact
+        </h2>
+        <p class="text-slate-600 text-sm leading-relaxed" data-i18n="adm_sub">
+          Submit your online admission request for Shishu Mandir (Nursery–5th) or Vidya Mandir (6th–12th). Our school office will review your application and contact you on WhatsApp/Phone.
+        </p>
+
+        <div class="bg-white rounded-3xl p-5 border border-gold-400/50 space-y-4 shadow-xs">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-royal-100 text-royal-800 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold uppercase text-gold-700" data-i18n="addr_label">School Address</p>
+              <p class="text-sm font-semibold text-royal-950">Saraswati Shishu Vidya Mandir Inter College, Intiyathok, District Gonda, Uttar Pradesh - 271202</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-royal-100 text-royal-800 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold uppercase text-gold-700" data-i18n="timing_label">Office & School Timings</p>
+              <p class="text-sm font-semibold text-royal-950">Monday – Saturday: 8:00 AM to 2:00 PM</p>
+            </div>
+          </div>
+          <a id="school-whatsapp-cta" href="https://wa.me/919415000000?text=Namaste%20SSVM%20Gonda%20Office%2C%20I%20want%20admission%20information." target="_blank" rel="noopener"
+            class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded-2xl text-sm transition shadow-sm">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span data-i18n="btn_whatsapp">Chat with School Office on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border-2 border-gold-400/60 shadow-lg">
+        <h3 class="font-royal text-2xl font-extrabold text-royal-950 mb-1" data-i18n="form_enquiry_title">Online Admission Request Form</h3>
+        <p class="text-xs text-slate-500 mb-5">Submitted directly to the School Office Admin Panel.</p>
+
+        <form onsubmit="handleAdmissionSubmit(event)" class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-royal-900 mb-1" data-i18n="lbl_stu_name">Student Name *</label>
+            <input id="adm-stu-name" type="text" required placeholder="e.g. Aarav Pandey" class="w-full rounded-xl border border-gold-400/60 bg-ivory px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-royal-900 mb-1" data-i18n="lbl_father_name">Father's / Guardian's Name *</label>
+            <input id="adm-father-name" type="text" required placeholder="e.g. Shri Ramesh Pandey" class="w-full rounded-xl border border-gold-400/60 bg-ivory px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-royal-900 mb-1" data-i18n="lbl_mobile">Parent WhatsApp / Mobile *</label>
+            <input id="adm-mobile" type="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full rounded-xl border border-gold-400/60 bg-ivory px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-royal-900 mb-1" data-i18n="lbl_target_class">Seeking Admission In *</label>
+            <select id="adm-class" required class="w-full rounded-xl border border-gold-400/60 bg-ivory px-3.5 py-2.5 text-sm font-semibold">
+              <option value="Shishu Mandir (Nursery - UKG)">Shishu Mandir (Nursery – UKG)</option>
+              <option value="Shishu Mandir (Class 1 - 5)">Shishu Mandir (Class 1 – 5)</option>
+              <option value="Vidya Mandir (Class 6 - 8)">Vidya Mandir (Class 6 – 8)</option>
+              <option value="Vidya Mandir (Class 9 - 10)">Vidya Mandir (Class 9 – 10)</option>
+              <option value="Vidya Mandir (Class 11 - 12)">Vidya Mandir (Class 11 – 12)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-royal-900 mb-1" data-i18n="lbl_message">Address / Previous School (Optional)</label>
+            <textarea id="adm-msg" rows="3" placeholder="Village/Town, Previous Class..." class="w-full rounded-xl border border-gold-400/60 bg-ivory px-3.5 py-2.5 text-sm"></textarea>
+          </div>
+          <button type="submit" class="sm:col-span-2 bg-gradient-to-r from-royal-800 to-royal-900 hover:from-royal-700 hover:to-royal-800 text-gold-200 font-extrabold py-3 rounded-xl border border-gold-500/40 shadow-md transition cursor-pointer">
+            <i class="fa-solid fa-paper-plane mr-1.5"></i>
+            <span data-i18n="btn_submit_enquiry">Submit Admission Request</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-royal-950 text-gold-200/80 border-t-2 border-gold-500/40 py-8 px-4 text-center text-xs">
+    <p class="font-royal text-base font-bold text-gold-300 mb-1">Saraswati Shishu Vidya Mandir Inter College, Intiyathok, Gonda</p>
+    <p>UP Board Affiliated • Shishu Mandir & Vidya Mandir Digital Office Portal</p>
+    <p class="mt-2 text-gold-200/50">© 2026 SSVM Inter College, Gonda. All Rights Reserved.</p>
+  </footer>
+
+  <!-- ==================== MODAL 1: STUDENT / TEACHER LOGIN & REGISTRATION ==================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-royal-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-ivory w-full max-w-2xl rounded-3xl border-2 border-gold-400/70 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="bg-gradient-to-r from-royal-950 via-royal-900 to-royal-800 text-gold-100 px-5 py-4 flex items-center justify-between border-b border-gold-500/40 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-id-card text-gold-400 text-lg"></i>
+          <h3 class="font-royal font-bold text-base sm:text-lg text-gold-200" id="auth-modal-title">Student / Teacher Profile Portal</h3>
+        </div>
+        <button onclick="closeAuthModal()" class="text-gold-200 hover:text-white p-1 cursor-pointer">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+      <div id="auth-modal-body" class="p-5 sm:p-6 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: COMPLETE SCHOOL OFFICE ADMIN PANEL ==================== -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-royal-950/80 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-ivory w-full max-w-6xl rounded-3xl border-2 border-gold-400/70 shadow-2xl overflow-hidden max-h-[94vh] flex flex-col">
+      <div class="bg-gradient-to-r from-royal-950 via-royal-900 to-royal-800 text-gold-100 px-5 py-4 flex items-center justify-between border-b border-gold-500/40 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-user-shield text-gold-400 text-lg"></i>
+          <div>
+            <h3 class="font-royal font-bold text-base sm:text-lg text-gold-200">SSVM Digital Office — Admin Control Panel</h3>
+            <p class="text-[11px] text-gold-100/75">Approve Student/Teacher Profiles, Logo, Fees, Notices, Excel Results & Gallery</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="admin-logout-btn" onclick="logoutAdmin()" class="hidden text-xs font-bold bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg cursor-pointer">
+            Logout
+          </button>
+          <button onclick="closeAdminModal()" class="text-gold-200 hover:text-white p-1 cursor-pointer">
+            <i class="fa-solid fa-xmark text-xl"></i>
+          </button>
+        </div>
+      </div>
+      <div id="admin-modal-content" class="p-4 sm:p-6 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC + FIREBASE CLOUD SYNC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /*************************************************************************
+     * 1. BILINGUAL DICTIONARY (ENGLISH / HINDI)
+     *************************************************************************/
+    const TRANSLATIONS = {
+      en: {
+        top_location: "Intiyathok, Gonda (U.P.)",
+        top_board: "UP Board, Prayagraj Affiliated",
+        btn_portal_menu: "Login & Office",
+        btn_sidebar: "Portal Sidebar",
+        sidebar_portals: "Profile Login & Office Admin",
+        sidebar_nav: "Quick Navigation",
+        btn_id_login: "Student / Teacher Login",
+        btn_admin: "Admin Control Panel",
+        school_name: "Saraswati Shishu Vidya Mandir Inter College",
+        school_sub: "Intiyathok, Gonda • UP Board (Shishu Mandir & Vidya Mandir)",
+        nav_home: "Home",
+        nav_leadership: "Leadership",
+        nav_result: "Result",
+        nav_profiles: "Teachers",
+        nav_gallery: "Gallery",
+        nav_admission: "Admission",
+        notice_latest: "Latest Notice",
+        hero_motto: "सा विद्या या विमुक्तये • Knowledge with Royal Sanskar",
+        hero_title: "Saraswati Shishu Vidya Mandir Inter College, Gonda",
+        hero_desc: "Premier UP Board institution in Intiyathok, Gonda offering Nursery to Class 12th education across Shishu Mandir & Vidya Mandir wings — powered with Admin-Approved Student/Teacher Profiles, Instant Online Results, and UPI Fee Payment with Auto PDF Receipts.",
+        hero_cta_result: "Check Online Result",
+        hero_cta_login: "Student / Teacher Login",
+        hero_cta_admission: "Admission Request",
+        stat_students: "Active Students",
+        stat_teachers: "Approved Teachers",
+        stat_result: "UP Board Result",
+        notice_board_title: "Notice Board & Circulars",
+        live_badge: "Live",
+        lead_tag: "School Administration",
+        lead_title: "Our Guiding Leadership",
+        lead_sub: "Manager, Director, and Dedicated Principals for Shishu Mandir & Vidya Mandir.",
+        role_manager: "Manager (प्रबंधक)",
+        role_director: "Director (निदेशक)",
+        role_principal_section: "Principal's Desk (प्रधानाचार्य विभाग)",
+        principal_both_wings: "Shishu Mandir & Vidya Mandir Principals",
+        wing_shishu_principal: "Shishu Mandir Principal (Nursery – Class 5)",
+        wing_vidya_principal: "Vidya Mandir Principal (Class 6 – Class 12)",
+        res_tag: "UP Board Annual & Internal Examination",
+        res_title: "Online Student Result Portal",
+        res_sub: "Enter Class, Section, and Roll Number to view and print your official result card immediately.",
+        lbl_class: "Class",
+        lbl_section: "Section",
+        lbl_roll: "Roll Number",
+        btn_view_result: "View Result",
+        demo_hint: "Quick Demo:",
+        prof_tag: "Admin-Approved Faculty Directory",
+        prof_title: "Our Esteemed Teachers (Acharyas)",
+        prof_sub: "Only Admin-Approved teachers appear here with Teacher Badge. Students & Teachers can register and log in once approved by the school office.",
+        wing_all: "All Wings",
+        gal_tag: "Campus Tour & Events",
+        gal_title: "School Photo Gallery",
+        gal_sub: "Explore our classrooms, science labs, morning prayer assembly, sports ground & cultural events.",
+        adm_tag: "Admissions Open 2026–27",
+        adm_title: "Online Admission Request & Office Contact",
+        adm_sub: "Submit your online admission request for Shishu Mandir (Nursery–5th) or Vidya Mandir (6th–12th). Our school office will review your application and contact you on WhatsApp/Phone.",
+        addr_label: "School Address",
+        timing_label: "Office & School Timings",
+        btn_whatsapp: "Chat with School Office on WhatsApp",
+        form_enquiry_title: "Online Admission Request Form",
+        lbl_stu_name: "Student Name *",
+        lbl_father_name: "Father's / Guardian's Name *",
+        lbl_mobile: "Parent WhatsApp / Mobile *",
+        lbl_target_class: "Seeking Admission In *",
+        lbl_message: "Address / Previous School (Optional)",
+        btn_submit_enquiry: "Submit Admission Request",
+      },
+      hi: {
+        top_location: "इटियाथोक, गोंडा (उ.प्र.)",
+        top_board: "उ.प्र. बोर्ड (प्रयागराज) से मान्यता प्राप्त",
+        btn_portal_menu: "लॉगिन व ऑफिस",
+        btn_sidebar: "पोर्टल साइडबार",
+        sidebar_portals: "प्रोफ़ाइल लॉगिन एवं ऑफिस एडमिन",
+        sidebar_nav: "त्वरित नेविगेशन",
+        btn_id_login: "छात्र / शिक्षक लॉगिन",
+        btn_admin: "एडमिन कंट्रोल पैनल",
+        school_name: "सरस्वती शिशु विद्या मंदिर इंटर कॉलेज",
+        school_sub: "इटियाथोक, गोंडा • यूपी बोर्ड (शिशु मंदिर एवं विद्या मंदिर)",
+        nav_home: "मुख्य पृष्ठ",
+        nav_leadership: "प्रबंधन",
+        nav_result: "रिजल्ट",
+        nav_profiles: "शिक्षक",
+        nav_gallery: "गैलरी",
+        nav_admission: "प्रवेश",
+        notice_latest: "ताज़ा सूचना",
+        hero_motto: "सा विद्या या विमुक्तये • संस्कारयुक्त गौरवशाली शिक्षा",
+        hero_title: "सरस्वती शिशु विद्या मंदिर इंटर कॉलेज, गोंडा",
+        hero_desc: "इटियाथोक, गोंडा में नर्सरी से कक्षा 12वीं तक यूपी बोर्ड की उत्कृष्ट शिक्षा — एडमिन-अप्रूव्ड छात्र/शिक्षक प्रोफ़ाइल, ऑनलाइन रिजल्ट और UPI फीस पेमेंट + ऑटो PDF रसीद सुविधा के साथ।",
+        hero_cta_result: "ऑनलाइन रिजल्ट देखें",
+        hero_cta_login: "छात्र / शिक्षक लॉगिन",
+        hero_cta_admission: "ऑनलाइन प्रवेश आवेदन",
+        stat_students: "सक्रिय विद्यार्थी",
+        stat_teachers: "अप्रूव्ड आचार्यगण",
+        stat_result: "यूपी बोर्ड रिजल्ट",
+        notice_board_title: "सूचना पट्ट (Notice Board)",
+        live_badge: "लाइव",
+        lead_tag: "विद्यालय प्रशासन",
+        lead_title: "हमारा मार्गदर्शक नेतृत्व",
+        lead_sub: "प्रबंधक, निदेशक तथा शिशु मंदिर एवं विद्या मंदिर के प्रधानाचार्य।",
+        role_manager: "प्रबंधक (Manager)",
+        role_director: "निदेशक (Director)",
+        role_principal_section: "प्रधानाचार्य विभाग (Principal's Desk)",
+        principal_both_wings: "शिशु मंदिर एवं विद्या मंदिर प्रधानाचार्य",
+        wing_shishu_principal: "प्रधानाचार्य - शिशु मंदिर (नर्सरी से कक्षा 5)",
+        wing_vidya_principal: "प्रधानाचार्य - विद्या मंदिर (कक्षा 6 से कक्षा 12)",
+        res_tag: "यूपी बोर्ड वार्षिक एवं आंतरिक परीक्षा",
+        res_title: "ऑनलाइन छात्र परीक्षाफल पोर्टल",
+        res_sub: "अपना परीक्षाफल तुरंत देखने और प्रिंट करने के लिए कक्षा, सेक्शन और रोल नंबर दर्ज करें।",
+        lbl_class: "कक्षा (Class)",
+        lbl_section: "सेक्शन (Section)",
+        lbl_roll: "अनुक्रमांक (Roll No.)",
+        btn_view_result: "रिजल्ट देखें",
+        demo_hint: "डेमो जांच:",
+        prof_tag: "एडमिन द्वारा सत्यापित आचार्य सूची",
+        prof_title: "हमारे सम्माननीय आचार्य (शिक्षक)",
+        prof_sub: "यहाँ केवल एडमिन द्वारा अप्रूव्ड शिक्षक ही Teacher Badge के साथ दिखते हैं। नए छात्र/शिक्षक रजिस्टर करने के बाद एडमिन अप्रूवल मिलते ही लॉगिन कर सकते हैं।",
+        wing_all: "सभी विभाग",
+        gal_tag: "विद्यालय परिसर व कार्यक्रम",
+        gal_title: "विद्यालय फोटो गैलरी",
+        gal_sub: "हमारे कक्षा-कक्ष, विज्ञान प्रयोगशाला, प्रार्थना सभा, खेल मैदान एवं सांस्कृतिक कार्यक्रमों की झलक।",
+        adm_tag: "प्रवेश प्रारंभ 2026–27",
+        adm_title: "ऑनलाइन प्रवेश आवेदन एवं संपर्क",
+        adm_sub: "शिशु मंदिर या विद्या मंदिर में प्रवेश हेतु ऑनलाइन आवेदन करें। विद्यालय कार्यालय शीघ्र आपसे संपर्क करेगा।",
+        addr_label: "विद्यालय का पता",
+        timing_label: "कार्यालय व विद्यालय समय",
+        btn_whatsapp: "विद्यालय ऑफिस से व्हाट्सएप पर बात करें",
+        form_enquiry_title: "ऑनलाइन प्रवेश आवेदन फॉर्म",
+        lbl_stu_name: "छात्र/छात्रा का नाम *",
+        lbl_father_name: "पिता / अभिभावक का नाम *",
+        lbl_mobile: "अभिभावक व्हाट्सएप / मोबाइल *",
+        lbl_target_class: "किस कक्षा में प्रवेश चाहिए *",
+        lbl_message: "पता / पिछला विद्यालय (वैकल्पिक)",
+        btn_submit_enquiry: "प्रवेश आवेदन भेजें",
+      },
+    };
+
+    /*************************************************************************
+     * 2. DEFAULT DATA (INCLUDES 1 DEMO PENDING REQUEST FOR ADMIN APPROVAL TEST)
+     *************************************************************************/
+    const DEFAULT_SETTINGS = {
+      logoUrl: "",
+      upiId: "ssvmgonda@upi",
+      upiPayeeName: "SSVM Inter College Gonda",
+      officeWhatsapp: "919415000000",
+      currentMonth: "December 2026",
+      feeDueDate: "31 Dec 2026",
+    };
+
+    const DEFAULT_LEADERSHIP = {
+      manager: {
+        name: "Shri Ram Narayan Shukla",
+        qual: "M.A., Social Worker & Educationist",
+        photo: "",
+        msg: "Our mission is to build character, discipline, and academic excellence so every child of Intiyathok & Gonda shines in UP Board and life.",
+      },
+      director: {
+        name: "Dr. Arvind Kumar Mishra",
+        qual: "Ph.D. (Education), M.Sc.",
+        photo: "",
+        msg: "By blending Vidya Bharati sanskars with modern digital tools like online results, smart profiles, and transparent fee receipts, we empower parents and students.",
+      },
+      shishuPrincipal: {
+        name: "Acharya Smt. Sunita Pandey",
+        qual: "M.A., B.Ed. • Shishu Mandir Wing",
+        photo: "",
+        msg: "In Shishu Mandir (Nursery to 5th), we nurture curiosity, joyful learning, yoga, and moral values in a caring environment.",
+      },
+      vidyaPrincipal: {
+        name: "Acharya Shri Rajeshwar Tiwari",
+        qual: "M.Sc. (Physics), B.Ed. • Vidya Mandir Wing",
+        photo: "",
+        msg: "Vidya Mandir Inter College (6th to 12th) prepares students for UP Board merit lists, science labs, and competitive exams with dedicated teachers.",
+      },
+    };
+
+    const DEFAULT_NOTICES = [
+      { id: "ntc_1", date: "06 Dec 2026", title: "Half-Yearly UP Board Exam Results are now LIVE on the Result Portal!", urgent: true, createdAt: 1765000003000 },
+      { id: "ntc_2", date: "05 Dec 2026", title: "Month-End Fee Reminder: Parents can pay December fee via UPI QR inside Student Login and download instant PDF receipt.", urgent: true, createdAt: 1765000002000 },
+      { id: "ntc_3", date: "01 Dec 2026", title: "Admissions Open for Session 2026–27 (Shishu Mandir & Vidya Mandir). Submit online request.", urgent: false, createdAt: 1765000001000 },
+    ];
+
+    const DEFAULT_PROFILES = [
+      {
+        id: "TCH-101",
+        username: "rajesh_phy",
+        password: "TCH@101",
+        role: "teacher",
+        status: "approved",
+        name: "Acharya Rajesh Kumar Verma",
+        wing: "Vidya Mandir",
+        detail: "Physics (Class 11–12)",
+        qual: "M.Sc. Physics, B.Ed.",
+        phone: "9415011101",
+        photo: "",
+        createdAt: 1765000010000,
+      },
+      {
+        id: "TCH-102",
+        username: "meena_math",
+        password: "TCH@102",
+        role: "teacher",
+        status: "approved",
+        name: "Acharya Meena Tripathi",
+        wing: "Vidya Mandir",
+        detail: "Mathematics (Class 9–10)",
+        qual: "M.Sc. Maths, B.Ed.",
+        phone: "9415011102",
+        photo: "",
+        createdAt: 1765000009000,
+      },
+      {
+        id: "TCH-103",
+        username: "anita_shishu",
+        password: "TCH@103",
+        role: "teacher",
+        status: "approved",
+        name: "Acharya Anita Srivastava",
+        wing: "Shishu Mandir",
+        detail: "Hindi & Sanskar (Class 1–5)",
+        qual: "M.A., D.El.Ed.",
+        phone: "9415011103",
+        photo: "",
+        createdAt: 1765000008000,
+      },
+      {
+        id: "TCH-104",
+        username: "vinod_eng",
+        password: "TCH@104",
+        role: "teacher",
+        status: "approved",
+        name: "Acharya Vinod Kumar Shukla",
+        wing: "Vidya Mandir",
+        detail: "English Literature & Grammar",
+        qual: "M.A. English, B.Ed.",
+        phone: "9415011104",
+        photo: "",
+        createdAt: 1765000007000,
+      },
+      {
+        id: "TCH-109",
+        username: "rohit_bio",
+        password: "TCH@109",
+        role: "teacher",
+        status: "pending",
+        name: "Acharya Rohit Dubey",
+        wing: "Vidya Mandir",
+        detail: "Biology (Class 11–12)",
+        qual: "M.Sc. Botany, B.Ed.",
+        phone: "9415011109",
+        photo: "",
+        createdAt: 1765000011000,
+      },
+      {
+        id: "STU-101",
+        username: "aarav101",
+        password: "STU@101",
+        role: "student",
+        status: "approved",
+        name: "Aarav Shukla",
+        wing: "Vidya Mandir",
+        detail: "Class 10 • Section A • Roll 101",
+        qual: "Father: Shri Manoj Shukla",
+        phone: "9839011101",
+        photo: "",
+        feeAmount: 850,
+        feeMonth: "December 2026",
+        feeStatus: "Pending",
+        feeReceiptNo: "",
+        feePaidDate: "",
+        feeTxnId: "",
+        createdAt: 1765000006000,
+      },
+      {
+        id: "STU-201",
+        username: "ananya201",
+        password: "STU@201",
+        role: "student",
+        status: "approved",
+        name: "Ananya Mishra",
+        wing: "Vidya Mandir",
+        detail: "Class 12 • Section A • Roll 201",
+        qual: "Father: Shri Pradeep Mishra",
+        phone: "9839011201",
+        photo: "",
+        feeAmount: 1100,
+        feeMonth: "December 2026",
+        feeStatus: "Paid",
+        feeReceiptNo: "SSVM-2026-8841",
+        feePaidDate: "04 Dec 2026",
+        feeTxnId: "UPI4339182201",
+        createdAt: 1765000005000,
+      },
+    ];
+
+    const DEFAULT_RESULTS = [
+      {
+        class: "10",
+        section: "A",
+        roll: "101",
+        name: "Aarav Shukla",
+        father: "Shri Manoj Shukla",
+        wing: "Vidya Mandir",
+        subjects: [
+          { name: "Hindi", max: 100, marks: 91 },
+          { name: "English", max: 100, marks: 86 },
+          { name: "Mathematics", max: 100, marks: 94 },
+          { name: "Science", max: 100, marks: 89 },
+          { name: "Social Science", max: 100, marks: 88 },
+        ],
+      },
+      {
+        class: "12",
+        section: "A",
+        roll: "201",
+        name: "Ananya Mishra",
+        father: "Shri Pradeep Mishra",
+        wing: "Vidya Mandir",
+        subjects: [
+          { name: "Hindi", max: 100, marks: 93 },
+          { name: "English", max: 100, marks: 90 },
+          { name: "Physics", max: 100, marks: 95 },
+          { name: "Chemistry", max: 100, marks: 91 },
+          { name: "Mathematics", max: 100, marks: 96 },
+        ],
+      },
+      {
+        class: "5",
+        section: "A",
+        roll: "501",
+        name: "Riya Verma",
+        father: "Shri Suresh Verma",
+        wing: "Shishu Mandir",
+        subjects: [
+          { name: "Hindi", max: 100, marks: 92 },
+          { name: "English", max: 100, marks: 88 },
+          { name: "Mathematics", max: 100, marks: 95 },
+          { name: "EVS & GK", max: 100, marks: 90 },
+          { name: "Sanskar & Yoga", max: 100, marks: 96 },
+        ],
+      },
+    ];
+
+    const DEFAULT_GALLERY = [
+      { id: "gal_1", title: "Main Heritage Campus Building", category: "Campus", url: "https://placehold.co/800x500/4a0717/f3d88b?text=SSVM+Main+Campus+Building", createdAt: 1765000003000 },
+      { id: "gal_2", title: "Morning Prayer & Vandana Assembly", category: "Sanskar", url: "https://placehold.co/800x500/6e0d25/fef9e7?text=Morning+Vandana+Assembly", createdAt: 1765000002000 },
+      { id: "gal_3", title: "Science & Computer Laboratories", category: "Labs", url: "https://placehold.co/800x500/1e293b/e6be53?text=Science+%26+Computer+Lab", createdAt: 1765000001000 },
+    ];
+
+    /*************************************************************************
+     * 3. APPLICATION STATE & HIGH-SCALE O(1) MAPS
+     *************************************************************************/
+    const STATE = {
+      lang: "en",
+      isAdminLoggedIn: false,
+      adminTab: "approvals",
+      authMode: "login", // 'login' | 'register' | 'pending_notice'
+      lastRegisteredInfo: null,
+      loggedInMember: null,
+      editingProfileId: null,
+
+      // Zero-Lag Pagination & Search
+      publicTeacherPage: 1,
+      publicTeacherPageSize: 12,
+      adminProfileSearch: "",
+      adminProfileRoleFilter: "all",
+      adminProfilePage: 1,
+      adminFeeSearch: "",
+      adminFeePage: 1,
+      adminResultSearch: "",
+      adminResultPage: 1,
+      adminPageSize: 20,
+
+      // Instant Lookup Indexes
+      profileById: new Map(),
+      profileByUsername: new Map(),
+      resultMap: new Map(),
+
+      // Live Data Collections
+      settings: structuredClone(DEFAULT_SETTINGS),
+      leadership: structuredClone(DEFAULT_LEADERSHIP),
+      notices: structuredClone(DEFAULT_NOTICES),
+      profiles: structuredClone(DEFAULT_PROFILES),
+      results: structuredClone(DEFAULT_RESULTS),
+      gallery: structuredClone(DEFAULT_GALLERY),
+      enquiries: [
+        {
+          id: "enq_1",
+          date: "05 Dec 2026",
+          name: "Shivam Tiwari",
+          father: "Shri Ashok Tiwari",
+          phone: "9839012345",
+          targetClass: "Vidya Mandir (Class 9 - 10)",
+          msg: "Intiyathok Bazaar, seeking admission in Class 9.",
+          status: "Pending",
+          createdAt: 1765000000000,
+        },
+      ],
+    };
+
+    /*************************************************************************
+     * 4. UTILITY FUNCTIONS
+     *************************************************************************/
+    function rebuildProfileIndexes() {
+      STATE.profileById.clear();
+      STATE.profileByUsername.clear();
+      let pendingCount = 0;
+      for (let i = 0; i < STATE.profiles.length; i++) {
+        const p = STATE.profiles[i];
+        if (!p) continue;
+        if (!p.status) p.status = "approved";
+        if (p.status === "pending") pendingCount++;
+        if (p.id) STATE.profileById.set(String(p.id).toUpperCase(), p);
+        if (p.username) STATE.profileByUsername.set(String(p.username).toLowerCase(), p);
+      }
+      // Update Sidebar pending badge
+      const badge = document.getElementById("sidebar-pending-badge");
+      if (badge) {
+        if (pendingCount > 0) {
+          badge.textContent = `${pendingCount} New`;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+      if (STATE.loggedInMember && STATE.loggedInMember.id) {
+        const fresh = STATE.profileById.get(String(STATE.loggedInMember.id).toUpperCase());
+        if (fresh) STATE.loggedInMember = fresh;
+      }
+    }
+
+    function rebuildResultIndex() {
+      STATE.resultMap.clear();
+      for (let i = 0; i < STATE.results.length; i++) {
+        const r = STATE.results[i];
+        if (!r) continue;
+        const key = `${String(r.class).trim()}_${String(r.section || "A").trim().toUpperCase()}_${String(r.roll).trim()}`;
+        STATE.resultMap.set(key, r);
+      }
+    }
+
+    function debounce(fn, delay = 200) {
+      let timer;
+      return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), delay);
+      };
+    }
+
+    function getInitials(name = "") {
+      return (
+        name
+          .replace(/^(Acharya|Shri|Smt\.|Dr\.)\s+/i, "")
+          .split(" ")
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((w) => w[0].toUpperCase())
+          .join("") || "SS"
+      );
+    }
+
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      const colors = {
+        success: "bg-emerald-700 text-white border-emerald-400",
+        error: "bg-red-700 text-white border-red-400",
+        info: "bg-royal-900 text-gold-200 border-gold-500",
+      };
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold flex items-center gap-2 transition-all ${colors[type] || colors.info}`;
+      el.innerHTML = `<i class="fa-solid ${type === "success" ? "fa-circle-check" : type === "error" ? "fa-triangle-exclamation" : "fa-circle-info"}"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    function compressImageFile(file, maxWidth = 360, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function generateSuggestedPassword(nameStr = "") {
+      const clean = (nameStr || "SSVM").replace(/[^a-zA-Z]/g, "").slice(0, 4);
+      const prefix = clean ? clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase() : "Ssvm";
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `${prefix}@${rand}`;
+    }
+
+    function generateUsernameFromName(nameStr = "") {
+      const base = (nameStr || "user").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 8) || "member";
+      const rand = Math.floor(100 + Math.random() * 900);
+      return `${base}${rand}`;
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById("royal-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      const isClosed = sidebar.classList.contains("translate-x-full");
+      sidebar.classList.toggle("translate-x-full", !isClosed);
+      backdrop.classList.toggle("hidden", !isClosed);
+    }
+
+    function toggleLanguage() {
+      STATE.lang = STATE.lang === "en" ? "hi" : "en";
+      applyLanguage();
+      showToast(STATE.lang === "hi" ? "भाषा हिंदी में बदली गई" : "Switched to English", "info");
+    }
+
+    function applyLanguage() {
+      const dict = TRANSLATIONS[STATE.lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById("lang-btn-label").textContent = STATE.lang === "en" ? "हिंदी में देखें" : "Switch to English";
+    }
+
+    /*************************************************************************
+     * 5. RENDER PUBLIC WEBSITE SECTIONS
+     *************************************************************************/
+    function renderBranding() {
+      const img = document.getElementById("school-logo-img");
+      const fb = document.getElementById("school-logo-fallback");
+      if (STATE.settings.logoUrl) {
+        img.src = STATE.settings.logoUrl;
+        img.classList.remove("hidden");
+        fb.classList.add("hidden");
+      } else {
+        img.classList.add("hidden");
+        fb.classList.remove("hidden");
+      }
+      const wa = document.getElementById("school-whatsapp-cta");
+      if (wa && STATE.settings.officeWhatsapp) {
+        const cleanNum = STATE.settings.officeWhatsapp.replace(/\D/g, "");
+        wa.href = `https://wa.me/${cleanNum}?text=${encodeURIComponent("Namaste SSVM Inter College Gonda Office, I want admission / school information.")}`;
+      }
+    }
+
+    function renderAvatarInto(elId, photoUrl, name) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (photoUrl) {
+        el.innerHTML = `<img src="${photoUrl}" alt="${name}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='${getInitials(name)}'" />`;
+      } else {
+        el.textContent = getInitials(name);
+      }
+    }
+
+    function renderLeadership() {
+      const L = STATE.leadership;
+      renderAvatarInto("lead-manager-avatar", L.manager.photo, L.manager.name);
+      document.getElementById("lead-manager-name").textContent = L.manager.name;
+      document.getElementById("lead-manager-qual").textContent = L.manager.qual;
+      document.getElementById("lead-manager-msg").textContent = `"${L.manager.msg}"`;
+
+      renderAvatarInto("lead-director-avatar", L.director.photo, L.director.name);
+      document.getElementById("lead-director-name").textContent = L.director.name;
+      document.getElementById("lead-director-qual").textContent = L.director.qual;
+      document.getElementById("lead-director-msg").textContent = `"${L.director.msg}"`;
+
+      renderAvatarInto("lead-shishu-avatar", L.shishuPrincipal.photo, L.shishuPrincipal.name);
+      document.getElementById("lead-shishu-name").textContent = L.shishuPrincipal.name;
+      document.getElementById("lead-shishu-qual").textContent = L.shishuPrincipal.qual;
+      document.getElementById("lead-shishu-msg").textContent = `"${L.shishuPrincipal.msg}"`;
+
+      renderAvatarInto("lead-vidya-avatar", L.vidyaPrincipal.photo, L.vidyaPrincipal.name);
+      document.getElementById("lead-vidya-name").textContent = L.vidyaPrincipal.name;
+      document.getElementById("lead-vidya-qual").textContent = L.vidyaPrincipal.qual;
+      document.getElementById("lead-vidya-msg").textContent = `"${L.vidyaPrincipal.msg}"`;
+    }
+
+    function renderNotices() {
+      const ticker = document.getElementById("notice-ticker");
+      const list = document.getElementById("notice-board-list");
+      ticker.innerHTML = STATE.notices.map((n) => `<span class="mx-6">✦ <strong>[${n.date}]</strong> ${n.title}</span>`).join("");
+
+      list.innerHTML = STATE.notices
+        .map(
+          (n) => `
+          <div class="p-3.5 rounded-2xl bg-white border ${n.urgent ? "border-royal-300" : "border-gold-200"} shadow-2xs flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-[10px] font-extrabold text-royal-800 bg-gold-100 px-2 py-0.5 rounded-md">${n.date}</span>
+                ${n.urgent ? `<span class="text-[10px] font-extrabold uppercase bg-red-100 text-red-700 px-2 py-0.5 rounded-full">Urgent</span>` : ""}
+              </div>
+              <p class="text-xs sm:text-sm font-semibold text-royal-950 leading-snug">${n.title}</p>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    const debouncedRenderTeachers = debounce(() => {
+      STATE.publicTeacherPage = 1;
+      renderTeachers();
+    }, 200);
+
+    function changePublicTeacherPage(delta) {
+      STATE.publicTeacherPage = Math.max(1, STATE.publicTeacherPage + delta);
+      renderTeachers();
+    }
+
+    function renderTeachers() {
+      const grid = document.getElementById("teachers-grid");
+      const pager = document.getElementById("public-teachers-pagination");
+      const search = (document.getElementById("teacher-search-input").value || "").toLowerCase().trim();
+      const wing = document.getElementById("teacher-wing-filter").value;
+
+      // ONLY Admin-Approved Teachers are displayed publicly!
+      const approvedTeachers = STATE.profiles.filter(
+        (p) => p.role === "teacher" && (p.status || "approved") === "approved"
+      );
+      document.getElementById("hero-faculty-count").textContent = approvedTeachers.length + "+";
+
+      const filtered = approvedTeachers.filter((p) => {
+        const matchWing = wing === "all" || p.wing === wing;
+        const matchSearch =
+          !search ||
+          (p.name || "").toLowerCase().includes(search) ||
+          (p.detail || "").toLowerCase().includes(search) ||
+          (p.id || "").toLowerCase().includes(search);
+        return matchWing && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 bg-white rounded-3xl border border-gold-300 text-slate-500 text-sm">No matching approved teacher found.</div>`;
+        pager.innerHTML = "";
+        return;
+      }
+
+      const totalPages = Math.ceil(filtered.length / STATE.publicTeacherPageSize);
+      if (STATE.publicTeacherPage > totalPages) STATE.publicTeacherPage = totalPages;
+      const start = (STATE.publicTeacherPage - 1) * STATE.publicTeacherPageSize;
+      const items = filtered.slice(start, start + STATE.publicTeacherPageSize);
+
+      grid.innerHTML = items
+        .map(
+          (p) => `
+          <div class="bg-white rounded-3xl p-5 border border-gold-400/50 shadow-sm hover:shadow-lg transition flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3.5">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-royal-800 to-royal-950 text-gold-300 ring-2 ring-gold-400 flex items-center justify-center font-royal font-extrabold text-base overflow-hidden shrink-0">
+                  ${p.photo ? `<img src="${p.photo}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='${getInitials(p.name)}'" />` : getInitials(p.name)}
+                </div>
+                <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase bg-royal-900 text-gold-300 border border-gold-500/50 px-2.5 py-0.5 rounded-full">
+                  <i class="fa-solid fa-chalkboard-user text-gold-400"></i> Teacher
+                </span>
+              </div>
+              <h4 class="font-royal font-extrabold text-royal-950 text-base leading-snug">${p.name}</h4>
+              <p class="text-xs font-bold text-gold-700 mt-1">${p.detail}</p>
+              <p class="text-xs text-slate-500 mt-0.5">${p.qual}</p>
+            </div>
+            <div class="pt-3 border-t border-gold-200 flex items-center justify-between text-xs">
+              <span class="font-mono font-bold text-royal-900 bg-gold-100 px-2 py-0.5 rounded-lg">${p.id}</span>
+              <span class="font-bold text-slate-600">${p.wing}</span>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      pager.innerHTML =
+        totalPages > 1
+          ? `<button onclick="changePublicTeacherPage(-1)" ${STATE.publicTeacherPage <= 1 ? "disabled" : ""} class="px-4 py-2 rounded-xl text-xs font-bold bg-white border border-gold-400 text-royal-900 disabled:opacity-40 cursor-pointer">Prev</button>
+             <span class="text-xs font-bold text-royal-900">Page ${STATE.publicTeacherPage} / ${totalPages}</span>
+             <button onclick="changePublicTeacherPage(1)" ${STATE.publicTeacherPage >= totalPages ? "disabled" : ""} class="px-4 py-2 rounded-xl text-xs font-bold bg-white border border-gold-400 text-royal-900 disabled:opacity-40 cursor-pointer">Next</button>`
+          : "";
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("gallery-grid");
+      grid.innerHTML = STATE.gallery
+        .map(
+          (g) => `
+          <div class="group rounded-3xl overflow-hidden border border-gold-500/40 bg-royal-900 shadow-lg">
+            <div class="aspect-[16/10] overflow-hidden bg-royal-950">
+              <img src="${g.url}" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                onerror="this.src='https://placehold.co/800x500/4a0717/f3d88b?text=SSVM+Campus+Photo'" />
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2">
+              <h4 class="font-royal font-bold text-sm sm:text-base text-gold-100 truncate">${g.title}</h4>
+              <span class="shrink-0 text-[10px] font-extrabold uppercase bg-gold-400/20 text-gold-300 border border-gold-400/40 px-2.5 py-0.5 rounded-full">${g.category || "Campus"}</span>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    /*************************************************************************
+     * 6. ONLINE RESULT PORTAL
+     *************************************************************************/
+    function fillDemoResult(cls, sec, roll) {
+      document.getElementById("res-class").value = cls;
+      document.getElementById("res-section").value = sec;
+      document.getElementById("res-roll").value = roll;
+      handleResultSearch(new Event("submit"));
+    }
+
+    function handleResultSearch(e) {
+      e.preventDefault();
+      const cls = document.getElementById("res-class").value.trim();
+      const sec = document.getElementById("res-section").value.trim().toUpperCase();
+      const roll = document.getElementById("res-roll").value.trim();
+      const area = document.getElementById("result-display-area");
+
+      const rec = STATE.resultMap.get(`${cls}_${sec}_${roll}`);
+      area.classList.remove("hidden");
+
+      if (!rec) {
+        area.innerHTML = `
+          <div class="p-6 rounded-2xl bg-red-50 border border-red-200 text-center">
+            <i class="fa-solid fa-circle-xmark text-red-500 text-3xl mb-2"></i>
+            <h4 class="font-bold text-red-900">Result Not Found</h4>
+            <p class="text-xs text-red-700 mt-1">No record found for Class ${cls}, Section ${sec}, Roll No. ${roll}.</p>
+          </div>`;
+        return;
+      }
+
+      const totalMax = rec.subjects.reduce((s, x) => s + Number(x.max || 100), 0);
+      const totalObt = rec.subjects.reduce((s, x) => s + Number(x.marks || 0), 0);
+      const pct = totalMax ? ((totalObt / totalMax) * 100).toFixed(2) : "0.00";
+      const passed = rec.subjects.every((x) => Number(x.marks) >= 33);
+      const division = !passed ? "FAIL" : pct >= 60 ? "First Division (Honours)" : pct >= 45 ? "Second Division" : "Third Division";
+
+      area.innerHTML = `
+        <div id="printable-result-card" class="bg-ivory rounded-3xl border-2 border-gold-500 p-5 sm:p-7 shadow-xl">
+          <div class="text-center border-b-2 border-gold-400/60 pb-4 mb-5">
+            <h3 class="font-royal text-xl sm:text-2xl font-extrabold text-royal-950">Saraswati Shishu Vidya Mandir Inter College</h3>
+            <p class="text-xs font-bold text-gold-700">Intiyathok, Gonda (UP Board) • Official Examination Statement of Marks</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm bg-white p-4 rounded-2xl border border-gold-200 mb-5">
+            <p><strong class="text-royal-900">Student Name:</strong> ${rec.name}</p>
+            <p><strong class="text-royal-900">Father's Name:</strong> ${rec.father}</p>
+            <p><strong class="text-royal-900">Class & Section:</strong> Class ${rec.class} (${rec.section})</p>
+            <p><strong class="text-royal-900">Roll Number:</strong> <span class="font-mono font-bold">${rec.roll}</span></p>
+          </div>
+
+          <div class="overflow-x-auto mb-5">
+            <table class="w-full text-xs sm:text-sm border border-gold-300 rounded-xl overflow-hidden">
+              <thead class="bg-royal-900 text-gold-200">
+                <tr>
+                  <th class="p-2.5 text-left">Subject</th>
+                  <th class="p-2.5 text-center">Max Marks</th>
+                  <th class="p-2.5 text-center">Marks Obtained</th>
+                  <th class="p-2.5 text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gold-200 bg-white">
+                ${rec.subjects
+                  .map(
+                    (s) => `
+                  <tr>
+                    <td class="p-2.5 font-semibold text-royal-950">${s.name}</td>
+                    <td class="p-2.5 text-center">${s.max}</td>
+                    <td class="p-2.5 text-center font-bold">${s.marks}</td>
+                    <td class="p-2.5 text-center font-bold ${Number(s.marks) >= 33 ? "text-emerald-700" : "text-red-600"}">${Number(s.marks) >= 33 ? "PASS" : "FAIL"}</td>
+                  </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-royal-950 text-gold-100 p-4 rounded-2xl">
+            <div class="text-xs sm:text-sm">
+              <p>Total Marks: <strong class="text-gold-300">${totalObt} / ${totalMax}</strong></p>
+              <p>Percentage: <strong class="text-gold-300">${pct}%</strong> • Result: <strong class="${passed ? "text-emerald-400" : "text-red-400"}">${division}</strong></p>
+            </div>
+            <button onclick="window.print()" class="bg-gold-400 hover:bg-gold-300 text-royal-950 font-extrabold text-xs px-4 py-2 rounded-xl cursor-pointer">
+              <i class="fa-solid fa-print mr-1"></i> Print Marksheet
+            </button>
+          </div>
+        </div>`;
+    }
+
+    /*************************************************************************
+     * 7. STUDENT & TEACHER LOGIN + ADMIN-APPROVAL REGISTRATION + UPI FEE + PDF
+     *************************************************************************/
+    function openAuthModal(mode = "login") {
+      STATE.authMode = mode;
+      document.getElementById("auth-modal").classList.remove("hidden");
+      renderAuthModal();
+    }
+
+    function closeAuthModal() {
+      document.getElementById("auth-modal").classList.add("hidden");
+    }
+
+    function logoutMember() {
+      STATE.loggedInMember = null;
+      STATE.authMode = "login";
+      renderAuthModal();
+      showToast("Logged out successfully.", "info");
+    }
+
+    function updateRegRoleLabels() {
+      const role = document.getElementById("reg-role")?.value || "student";
+      const detLbl = document.getElementById("reg-detail-label");
+      const detInp = document.getElementById("reg-detail");
+      const qualLbl = document.getElementById("reg-qual-label");
+      const qualInp = document.getElementById("reg-father");
+      if (!detLbl || !qualLbl) return;
+
+      if (role === "teacher") {
+        detLbl.textContent = "Subject & Classes Taught *";
+        detInp.placeholder = "e.g. Biology (Class 11–12)";
+        qualLbl.textContent = "Qualification *";
+        qualInp.placeholder = "e.g. M.Sc., B.Ed.";
+      } else {
+        detLbl.textContent = "Class / Section / Roll No. *";
+        detInp.placeholder = "e.g. Class 9 • Sec A • Roll 42";
+        qualLbl.textContent = "Father's Name *";
+        qualInp.placeholder = "e.g. Shri Dinesh Tiwari";
+      }
+    }
+
+    function renderAuthModal() {
+      const body = document.getElementById("auth-modal-body");
+      const title = document.getElementById("auth-modal-title");
+
+      // A. IF LOGGED IN (ONLY APPROVED USERS CAN REACH HERE)
+      if (STATE.loggedInMember) {
+        const m = STATE.loggedInMember;
+        const isTeacher = m.role === "teacher";
+        title.textContent = isTeacher ? "Teacher Verified Dashboard" : "Student Verified Dashboard";
+
+        const upiString = `upi://pay?pa=${encodeURIComponent(STATE.settings.upiId)}&pn=${encodeURIComponent(STATE.settings.upiPayeeName)}&am=${encodeURIComponent(m.feeAmount || 850)}&cu=INR&tn=${encodeURIComponent(`Fee ${m.id} ${m.feeMonth || STATE.settings.currentMonth}`)}`;
+
+        body.innerHTML = `
+          <div class="space-y-5">
+            <div class="bg-gradient-to-br from-royal-950 via-royal-900 to-royal-800 text-white rounded-3xl p-5 border-2 border-gold-400 shadow-lg">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-16 h-16 rounded-2xl bg-gold-400 text-royal-950 ring-2 ring-white/40 flex items-center justify-center font-royal font-extrabold text-xl overflow-hidden shrink-0">
+                    ${m.photo ? `<img src="${m.photo}" alt="${m.name}" class="w-full h-full object-cover" />` : getInitials(m.name)}
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                      <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${isTeacher ? "bg-gold-400 text-royal-950" : "bg-emerald-400 text-emerald-950"}">
+                        <i class="fa-solid ${isTeacher ? "fa-chalkboard-user" : "fa-user-graduate"}"></i>
+                        ${isTeacher ? "TEACHER BADGE" : "STUDENT BADGE"}
+                      </span>
+                      <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                        <i class="fa-solid fa-circle-check"></i> Admin Approved
+                      </span>
+                    </div>
+                    <h4 class="font-royal text-xl font-extrabold text-gold-100">${m.name}</h4>
+                    <p class="text-xs text-gold-200/90">${m.detail} • ${m.wing}</p>
+                  </div>
+                </div>
+                <div class="text-left sm:text-right text-xs space-y-1 bg-royal-950/50 p-3 rounded-2xl border border-gold-500/30">
+                  <p class="font-mono text-gold-300 font-bold">ID: ${m.id}</p>
+                  <p class="text-gold-100/80">Username: <strong>${m.username}</strong></p>
+                  <p class="text-gold-100/80">Mobile: <strong>${m.phone || "Not set"}</strong></p>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-gold-500/30 flex flex-wrap items-center justify-between gap-2 text-xs text-gold-100/80">
+                <span>${m.qual}</span>
+                <button onclick="logoutMember()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-3.5 py-1.5 rounded-xl cursor-pointer">
+                  <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
+                </button>
+              </div>
+            </div>
+
+            ${
+              !isTeacher
+                ? `
+            <div class="bg-white rounded-3xl p-5 border-2 border-gold-400/60 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-royal text-lg font-extrabold text-royal-950 flex items-center gap-2">
+                    <i class="fa-solid fa-indian-rupee-sign text-gold-600"></i> Monthly Tuition Fee (${m.feeMonth || STATE.settings.currentMonth})
+                  </h4>
+                  <p class="text-xs text-slate-500">Due by ${STATE.settings.feeDueDate} • Instant Official PDF Receipt</p>
+                </div>
+                <span class="px-3.5 py-1 rounded-full text-xs font-extrabold ${m.feeStatus === "Paid" ? "bg-emerald-100 text-emerald-800 border border-emerald-300" : "bg-amber-100 text-amber-900 border border-amber-300"}">
+                  ${m.feeStatus === "Paid" ? "✓ PAID" : "⏳ PENDING"} — ₹${m.feeAmount || 850}
+                </span>
+              </div>
+
+              ${
+                m.feeStatus === "Paid"
+                  ? `
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-3">
+                  <div class="text-xs text-emerald-900 space-y-1">
+                    <p><strong>Receipt No:</strong> <span class="font-mono">${m.feeReceiptNo || "SSVM-PAID"}</span></p>
+                    <p><strong>Paid On:</strong> ${m.feePaidDate || "Today"} • <strong>UPI Ref:</strong> <span class="font-mono">${m.feeTxnId || "VERIFIED"}</span></p>
+                  </div>
+                  <div class="flex flex-wrap gap-2.5">
+                    <button onclick="downloadFeeReceiptPDF('${m.id}')" class="inline-flex items-center gap-1.5 bg-royal-900 hover:bg-royal-800 text-gold-200 font-extrabold text-xs px-4 py-2.5 rounded-xl cursor-pointer">
+                      <i class="fa-solid fa-file-pdf text-gold-400"></i> Download Official PDF Receipt
+                    </button>
+                    <button onclick="sendReceiptOnWhatsApp('${m.id}')" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl cursor-pointer">
+                      <i class="fa-brands fa-whatsapp text-sm"></i> Send Receipt on WhatsApp
+                    </button>
+                  </div>
+                </div>`
+                  : `
+                <div class="grid sm:grid-cols-2 gap-5 items-center bg-ivory p-4 rounded-2xl border border-gold-300">
+                  <div class="flex flex-col items-center text-center">
+                    <div id="student-upi-qr" class="bg-white p-3 rounded-2xl border-2 border-gold-400 shadow-sm mb-2"></div>
+                    <p class="text-[11px] font-bold text-royal-900">Scan via PhonePe / GPay / Paytm</p>
+                    <p class="text-[10px] font-mono text-slate-500">UPI: ${STATE.settings.upiId}</p>
+                    <a href="${upiString}" class="mt-2 inline-flex items-center gap-1 text-[11px] font-extrabold text-royal-800 underline">Open UPI App Directly</a>
+                  </div>
+                  <form onsubmit="confirmStudentFeePayment(event, '${m.id}')" class="space-y-3">
+                    <h5 class="font-extrabold text-sm text-royal-950">Complete Payment & Generate PDF</h5>
+                    <p class="text-[11px] text-slate-600">Scan QR & pay ₹${m.feeAmount || 850}. Enter your 12-digit UPI UTR / Reference No. below to immediately generate your official PDF receipt.</p>
+                    <input id="student-upi-utr" type="text" required placeholder="Enter UPI Transaction / UTR No." class="w-full rounded-xl border border-gold-400/60 bg-white px-3 py-2 text-xs font-mono" />
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow cursor-pointer">
+                      <i class="fa-solid fa-check-double mr-1"></i> Verify Payment & Auto-Download PDF
+                    </button>
+                  </form>
+                </div>`
+              }
+            </div>`
+                : `
+            <div class="bg-white rounded-3xl p-5 border border-gold-400/60 space-y-3">
+              <h4 class="font-royal text-lg font-extrabold text-royal-950">Teacher Workspace</h4>
+              <p class="text-xs text-slate-600">Welcome Acharya Ji! Your Admin-Approved Teacher Profile is LIVE on the public directory with your Teacher Badge.</p>
+              <button onclick="closeAuthModal(); openAdminModal();" class="bg-royal-900 text-gold-200 font-extrabold text-xs px-4 py-2.5 rounded-xl cursor-pointer">
+                <i class="fa-solid fa-user-shield mr-1.5"></i> Open Office Admin Panel
+              </button>
+            </div>`
+            }
+          </div>`;
+
+        if (!isTeacher && m.feeStatus !== "Paid") {
+          setTimeout(() => {
+            const qrEl = document.getElementById("student-upi-qr");
+            if (qrEl && typeof QRCode !== "undefined") {
+              qrEl.innerHTML = "";
+              new QRCode(qrEl, {
+                text: upiString,
+                width: 140,
+                height: 140,
+                colorDark: "#4a0717",
+                colorLight: "#ffffff",
+              });
+            }
+          }, 50);
+        }
+        return;
+      }
+
+      // B. REGISTRATION SUBMITTED -> SHOW PENDING APPROVAL SCREEN
+      if (STATE.authMode === "pending_notice" && STATE.lastRegisteredInfo) {
+        const info = STATE.lastRegisteredInfo;
+        title.textContent = "Profile Submitted — Pending Admin Approval";
+        body.innerHTML = `
+          <div class="text-center space-y-4 py-3">
+            <div class="w-16 h-16 mx-auto rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-3xl border-2 border-amber-300">
+              <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <h4 class="font-royal text-xl font-extrabold text-royal-950">Aapki Profile Admin Approval ke liye Bhej Di Gayi Hai!</h4>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
+              Jaise hi School Admin aapki <strong>${info.role === "teacher" ? "Teacher Badge" : "Student Badge"}</strong> profile ko <strong>Approve</strong> karega, aapki profile live ho jayegi aur aap neeche diye gaye Username & Password se login kar sakenge:
+            </p>
+            <div class="bg-gold-100/90 border-2 border-gold-400 rounded-2xl p-4 max-w-sm mx-auto text-left text-xs space-y-1.5">
+              <p><strong>Name:</strong> ${info.name}</p>
+              <p><strong>Role Badge:</strong> <span class="uppercase font-extrabold">${info.role} BADGE</span></p>
+              <p><strong>ID:</strong> <span class="font-mono font-bold">${info.id}</span></p>
+              <p><strong>Username:</strong> <code class="bg-white px-2 py-0.5 rounded font-bold text-royal-900">${info.username}</code></p>
+              <p><strong>Password:</strong> <code class="bg-white px-2 py-0.5 rounded font-bold text-royal-900">${info.password}</code></p>
+            </div>
+            <p class="text-[11px] text-amber-800 font-bold">Note: Is Username aur Password ko note kar lein. Bina Admin Approval ke login nahi hoga.</p>
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+              <button onclick="STATE.authMode='login'; renderAuthModal();" class="bg-royal-900 text-gold-200 font-extrabold text-xs px-5 py-2.5 rounded-xl cursor-pointer">
+                Go to Login
+              </button>
+              <button onclick="closeAuthModal(); openAdminModal('approvals');" class="bg-emerald-700 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl cursor-pointer">
+                Demo: Open Admin Panel to Approve
+              </button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      // C. LOGIN OR NEW PROFILE REGISTRATION TABS
+      title.textContent = STATE.authMode === "register" ? "Create Student / Teacher Profile" : "Student / Teacher Login";
+
+      body.innerHTML = `
+        <div class="flex gap-2 mb-5 bg-white p-1.5 rounded-2xl border border-gold-300">
+          <button onclick="STATE.authMode='login'; renderAuthModal();" class="flex-1 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${STATE.authMode === "login" ? "bg-royal-900 text-gold-200 shadow" : "text-royal-900 hover:bg-royal-50"}">
+            Approved Profile Login
+          </button>
+          <button onclick="STATE.authMode='register'; renderAuthModal();" class="flex-1 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${STATE.authMode === "register" ? "bg-emerald-700 text-white shadow" : "text-royal-900 hover:bg-royal-50"}">
+            New Profile (Student / Teacher)
+          </button>
+        </div>
+
+        ${
+          STATE.authMode === "login"
+            ? `
+          <form onsubmit="handleMemberLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-royal-900 mb-1">Username or ID (Student / Teacher)</label>
+              <input id="login-username" type="text" required placeholder="e.g. aarav101 or rajesh_phy or rohit_bio" class="w-full rounded-xl border border-gold-400/60 bg-white px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-royal-900 mb-1">Password</label>
+              <input id="login-password" type="password" required placeholder="Enter your password" class="w-full rounded-xl border border-gold-400/60 bg-white px-3.5 py-2.5 text-sm" />
+            </div>
+            <div class="bg-gold-100/80 border border-gold-400/60 rounded-2xl p-3 text-xs text-royal-950 space-y-1">
+              <p class="font-extrabold">Quick Demo Accounts:</p>
+              <p>• <strong>Approved Student (UPI Fee):</strong> <code>aarav101</code> / <code>STU@101</code></p>
+              <p>• <strong>Approved Teacher:</strong> <code>rajesh_phy</code> / <code>TCH@101</code></p>
+              <p>• <strong>Pending Teacher (Blocked until Admin Approves):</strong> <code>rohit_bio</code> / <code>TCH@109</code></p>
+            </div>
+            <button type="submit" class="w-full bg-gradient-to-r from-royal-800 to-royal-900 hover:from-royal-700 hover:to-royal-800 text-gold-200 font-extrabold py-3 rounded-xl border border-gold-500/40 shadow cursor-pointer">
+              Enter My Profile
+            </button>
+          </form>`
+            : `
+          <form onsubmit="handleProfileRegister(event)" class="space-y-3.5">
+            <p class="text-xs text-slate-600">Apna Role (Student ya Teacher Badge) chunein aur details bharein. <strong>Admin ke Approve karte hi</strong> aapki profile live hogi aur aap isi Username & Password se login kar sakenge.</p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-royal-900 mb-1">Select Profile Badge *</label>
+                <select id="reg-role" onchange="updateRegRoleLabels()" class="w-full rounded-xl border-2 border-royal-700 bg-royal-50 px-3 py-2 text-xs font-extrabold text-royal-950">
+                  <option value="student">🎓 Student Profile (Student Badge)</option>
+                  <option value="teacher">👨‍🏫 Teacher Profile (Teacher Badge)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-royal-900 mb-1">Full Name *</label>
+                <input id="reg-name" type="text" required oninput="autoSuggestCredentials()" placeholder="e.g. Rohan Tiwari" class="w-full rounded-xl border border-gold-400/60 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-royal-900 mb-1">WhatsApp / Mobile *</label>
+                <input id="reg-phone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full rounded-xl border border-gold-400/60 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-royal-900 mb-1">Wing *</label>
+                <select id="reg-wing" class="w-full rounded-xl border border-gold-400/60 bg-white px-3 py-2 text-sm font-semibold">
+                  <option value="Vidya Mandir">Vidya Mandir (Class 6–12)</option>
+                  <option value="Shishu Mandir">Shishu Mandir (Nursery–5)</option>
+                </select>
+              </div>
+              <div>
+                <label id="reg-detail-label" class="block text-xs font-bold text-royal-900 mb-1">Class / Section / Roll No. *</label>
+                <input id="reg-detail" type="text" required placeholder="e.g. Class 9 • Sec A • Roll 42" class="w-full rounded-xl border border-gold-400/60 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label id="reg-qual-label" class="block text-xs font-bold text-royal-900 mb-1">Father's Name *</label>
+                <input id="reg-father" type="text" required placeholder="e.g. Shri Dinesh Tiwari" class="w-full rounded-xl border border-gold-400/60 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-royal-900 mb-1">Unique Username *</label>
+                <input id="reg-username" type="text" required placeholder="Auto-suggested username" class="w-full rounded-xl border border-emerald-400 bg-emerald-50/50 px-3 py-2 text-sm font-mono font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-royal-900 mb-1 flex items-center justify-between">
+                  <span>Suggested Password *</span>
+                  <button type="button" onclick="autoSuggestCredentials(true)" class="text-[10px] text-emerald-700 underline cursor-pointer">New Suggest</button>
+                </label>
+                <input id="reg-password" type="text" required placeholder="Auto-suggested password" class="w-full rounded-xl border border-emerald-400 bg-emerald-50/50 px-3 py-2 text-sm font-mono font-bold" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-royal-900 mb-1">Upload Profile Photo (Optional)</label>
+                <input id="reg-photo" type="file" accept="image/*" class="text-xs w-full file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-gold-200 file:text-royal-950 file:font-bold cursor-pointer" />
+              </div>
+            </div>
+            <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold py-3 rounded-xl shadow cursor-pointer">
+              Submit Profile for Admin Approval
+            </button>
+          </form>`
+        }`;
+    }
+
+    function autoSuggestCredentials(force = false) {
+      const nameVal = document.getElementById("reg-name")?.value || "";
+      const userEl = document.getElementById("reg-username");
+      const passEl = document.getElementById("reg-password");
+      if (!userEl || !passEl) return;
+      if (force || !userEl.value) userEl.value = generateUsernameFromName(nameVal);
+      if (force || !passEl.value) passEl.value = generateSuggestedPassword(nameVal);
+    }
+
+    function handleMemberLogin(e) {
+      e.preventDefault();
+      const ident = document.getElementById("login-username").value.trim();
+      const pass = document.getElementById("login-password").value.trim();
+
+      const found =
+        STATE.profileByUsername.get(ident.toLowerCase()) ||
+        STATE.profileById.get(ident.toUpperCase());
+
+      if (!found) {
+        showToast("Account not found! Please check Username/ID.", "error");
+        return;
+      }
+      if (String(found.password || "") !== pass) {
+        showToast("Incorrect password! Please try again.", "error");
+        return;
+      }
+
+      // STRICT ADMIN APPROVAL CHECK
+      if ((found.status || "approved") === "pending") {
+        showToast("⏳ Aapki profile abhi Pending hai! Admin ke Approve karne ke baad hi login khulega.", "error");
+        return;
+      }
+
+      STATE.loggedInMember = found;
+      renderAuthModal();
+      showToast(`Welcome back, ${found.name}!`, "success");
+    }
+
+    async function handleProfileRegister(e) {
+      e.preventDefault();
+      const username = document.getElementById("reg-username").value.trim().toLowerCase();
+      if (STATE.profileByUsername.has(username)) {
+        showToast("Username already taken! Click 'New Suggest' for a unique username.", "error");
+        return;
+      }
+
+      const role = document.getElementById("reg-role").value;
+      const prefix = role === "teacher" ? "TCH-" : "STU-";
+      const newId = prefix + Math.floor(1000 + Math.random() * 9000);
+      const photoFile = document.getElementById("reg-photo")?.files?.[0];
+      let photo = "";
+      if (photoFile) {
+        photo = await compressImageFile(photoFile, 240, 0.72);
+      }
+
+      const qualRaw = document.getElementById("reg-father").value.trim();
+      const newProfile = {
+        id: newId,
+        username,
+        password: document.getElementById("reg-password").value.trim(),
+        role,
+        status: "pending", // LOCKED UNTIL ADMIN APPROVES
+        name: document.getElementById("reg-name").value.trim(),
+        wing: document.getElementById("reg-wing").value,
+        detail: document.getElementById("reg-detail").value.trim(),
+        qual: role === "student" ? (qualRaw.toLowerCase().startsWith("father") ? qualRaw : "Father: " + qualRaw) : qualRaw,
+        phone: document.getElementById("reg-phone").value.trim(),
+        photo,
+        feeAmount: role === "student" ? 850 : 0,
+        feeMonth: STATE.settings.currentMonth,
+        feeStatus: "Pending",
+        feeReceiptNo: "",
+        feePaidDate: "",
+        feeTxnId: "",
+        createdAt: Date.now(),
+      };
+
+      await saveProfileRecord(newProfile);
+      STATE.lastRegisteredInfo = newProfile;
+      STATE.authMode = "pending_notice";
+      renderAuthModal();
+      showToast("Profile submitted! Waiting for School Admin Approval.", "info");
+    }
+
+    async function confirmStudentFeePayment(e, studentId) {
+      e.preventDefault();
+      const utr = document.getElementById("student-upi-utr").value.trim();
+      const stu = STATE.profileById.get(studentId.toUpperCase());
+      if (!stu) return;
+
+      const receiptNo = `SSVM-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const paidDate = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+      const updated = {
+        ...stu,
+        feeStatus: "Paid",
+        feeReceiptNo: receiptNo,
+        feePaidDate: paidDate,
+        feeTxnId: utr,
+      };
+
+      await saveProfileRecord(updated);
+      STATE.loggedInMember = updated;
+      renderAuthModal();
+      showToast("Fee Verified! Generating Official PDF Receipt...", "success");
+      setTimeout(() => downloadFeeReceiptPDF(updated.id), 350);
+    }
+
+    function downloadFeeReceiptPDF(studentId) {
+      const stu = STATE.profileById.get(studentId.toUpperCase());
+      if (!stu) return;
+      try {
+        const { jsPDF } = window.jspdf;
+        const docPdf = new jsPDF();
+
+        docPdf.setFillColor(74, 7, 23);
+        docPdf.rect(0, 0, 210, 38, "F");
+        docPdf.setTextColor(243, 216, 139);
+        docPdf.setFont("helvetica", "bold");
+        docPdf.setFontSize(16);
+        docPdf.text("SARASWATI SHISHU VIDYA MANDIR INTER COLLEGE", 105, 16, { align: "center" });
+        docPdf.setFontSize(10);
+        docPdf.setTextColor(255, 255, 255);
+        docPdf.text("Intiyathok, District Gonda (U.P.) • UP Board Affiliated", 105, 24, { align: "center" });
+        docPdf.text("OFFICIAL ONLINE FEE PAYMENT RECEIPT", 105, 32, { align: "center" });
+
+        docPdf.setTextColor(30, 41, 59);
+        docPdf.setDrawColor(212, 175, 55);
+        docPdf.setLineWidth(0.7);
+        docPdf.roundedRect(15, 48, 180, 95, 4, 4);
+
+        docPdf.setFontSize(11);
+        let y = 60;
+        const rows = [
+          ["Receipt Number:", stu.feeReceiptNo || "SSVM-2026-0001"],
+          ["Payment Date:", stu.feePaidDate || new Date().toLocaleDateString("en-IN")],
+          ["Student Name:", stu.name],
+          ["Student ID / Username:", `${stu.id} (${stu.username})`],
+          ["Wing & Class:", `${stu.wing} — ${stu.detail}`],
+          ["Guardian Details:", stu.qual],
+          ["Fee Month:", stu.feeMonth || STATE.settings.currentMonth],
+          ["UPI Transaction / UTR:", stu.feeTxnId || "VERIFIED ONLINE"],
+          ["Amount Paid:", `Rs. ${stu.feeAmount || 850}/- (PAID)`],
+        ];
+        rows.forEach(([label, val]) => {
+          docPdf.setFont("helvetica", "bold");
+          docPdf.text(label, 22, y);
+          docPdf.setFont("helvetica", "normal");
+          docPdf.text(String(val), 80, y);
+          y += 9;
+        });
+
+        docPdf.setTextColor(5, 150, 105);
+        docPdf.setFont("helvetica", "bold");
+        docPdf.setFontSize(12);
+        docPdf.text("STATUS: VERIFIED & PAID ONLINE VIA UPI", 105, 158, { align: "center" });
+
+        docPdf.setTextColor(100, 116, 139);
+        docPdf.setFontSize(9);
+        docPdf.setFont("helvetica", "normal");
+        docPdf.text("This is a computer-generated official fee receipt from SSVM Inter College, Gonda.", 105, 170, { align: "center" });
+
+        docPdf.save(`SSVM_Fee_Receipt_${stu.id}.pdf`);
+        showToast("Official PDF Receipt downloaded!", "success");
+      } catch (err) {
+        console.error(err);
+        showToast("Could not generate PDF.", "error");
+      }
+    }
+
+    function sendReceiptOnWhatsApp(studentId) {
+      const stu = STATE.profileById.get(studentId.toUpperCase());
+      if (!stu) return;
+      const phone = String(stu.phone || "").replace(/\D/g, "");
+      const target = phone.length === 10 ? `91${phone}` : phone;
+      const text = `*Saraswati Shishu Vidya Mandir Inter College, Gonda*\n✅ *Official Fee Payment Receipt*\n\nStudent: ${stu.name} (${stu.id})\nClass: ${stu.detail}\nMonth: ${stu.feeMonth || STATE.settings.currentMonth}\nAmount Paid: ₹${stu.feeAmount || 850}\nReceipt No: ${stu.feeReceiptNo}\nUPI Ref: ${stu.feeTxnId}\nDate: ${stu.feePaidDate}\n\nThank you!`;
+      window.open(`https://wa.me/${target}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function sendMonthEndFeeAlertWhatsApp(studentId) {
+      const stu = STATE.profileById.get(studentId.toUpperCase());
+      if (!stu) return;
+      const phone = String(stu.phone || "").replace(/\D/g, "");
+      if (!phone) {
+        showToast("No parent WhatsApp number saved for this student!", "error");
+        return;
+      }
+      const target = phone.length === 10 ? `91${phone}` : phone;
+      const text = `*Saraswati Shishu Vidya Mandir Inter College, Intiyathok, Gonda*\n📢 *Month-End Tuition Fee Reminder*\n\nNamaste,\nStudent: *${stu.name}* (${stu.detail})\nFee Month: *${stu.feeMonth || STATE.settings.currentMonth}*\nPending Amount: *₹${stu.feeAmount || 850}*\nDue Date: *${STATE.settings.feeDueDate}*\n\n💳 *Pay via UPI ID:* ${STATE.settings.upiId}\nYa school website par apne Username (*${stu.username}*) se login karke UPI QR scan karein aur turant *Online PDF Receipt* prapt karein.`;
+      window.open(`https://wa.me/${target}?text=${encodeURIComponent(text)}`, "_blank");
+      showToast(`WhatsApp fee alert opened for ${stu.name}!`, "success");
+    }
+
+    /*************************************************************************
+     * 8. ONLINE ADMISSION REQUEST
+     *************************************************************************/
+    async function handleAdmissionSubmit(e) {
+      e.preventDefault();
+      const newEnq = {
+        id: "enq_" + Date.now(),
+        date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+        name: document.getElementById("adm-stu-name").value.trim(),
+        father: document.getElementById("adm-father-name").value.trim(),
+        phone: document.getElementById("adm-mobile").value.trim(),
+        targetClass: document.getElementById("adm-class").value,
+        msg: document.getElementById("adm-msg").value.trim() || "—",
+        status: "Pending",
+        createdAt: Date.now(),
+      };
+
+      try {
+        if (db && currentUser) {
+          await setDoc(getPublicDoc("enquiries", newEnq.id), newEnq);
+        } else {
+          STATE.enquiries.unshift(newEnq);
+        }
+        e.target.reset();
+        showToast("Admission Request submitted to School Office!", "success");
+      } catch (err) {
+        console.error(err);
+        showToast("Failed to submit admission request.", "error");
+      }
+    }
+
+    /*************************************************************************
+     * 9. FULL ADMIN CONTROL PANEL (WITH PENDING APPROVALS TAB)
+     *************************************************************************/
+    function openAdminModal(targetTab = null) {
+      if (targetTab) STATE.adminTab = targetTab;
+      document.getElementById("admin-modal").classList.remove("hidden");
+      renderAdminPanel();
+    }
+
+    function closeAdminModal() {
+      document.getElementById("admin-modal").classList.add("hidden");
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById("adm-user").value.trim();
+      const p = document.getElementById("adm-pass").value.trim();
+      if (u === "admin" && p === "ssvm@123") {
+        STATE.isAdminLoggedIn = true;
+        renderAdminPanel();
+        showToast("Welcome to SSVM Digital Office Admin Panel!", "success");
+      } else {
+        showToast("Invalid Admin Credentials! Use admin / ssvm@123", "error");
+      }
+    }
+
+    function logoutAdmin() {
+      STATE.isAdminLoggedIn = false;
+      renderAdminPanel();
+      showToast("Admin logged out.", "info");
+    }
+
+    function setAdminTab(tab) {
+      STATE.adminTab = tab;
+      STATE.editingProfileId = null;
+      renderAdminPanel();
+    }
+
+    async function approveProfileById(id) {
+      const p = STATE.profileById.get(id.toUpperCase());
+      if (!p) return;
+      const updated = { ...p, status: "approved" };
+      await saveProfileRecord(updated);
+      renderAdminPanel();
+      showToast(`Approved! ${p.name} (${p.role.toUpperCase()}) can now log in & appear live.`, "success");
+    }
+
+    const debouncedAdminProfileSearch = debounce((val) => {
+      STATE.adminProfileSearch = val.toLowerCase().trim();
+      STATE.adminProfilePage = 1;
+      renderAdminProfilesListOnly();
+    }, 200);
+
+    const debouncedAdminFeeSearch = debounce((val) => {
+      STATE.adminFeeSearch = val.toLowerCase().trim();
+      STATE.adminFeePage = 1;
+      renderAdminFeesListOnly();
+    }, 200);
+
+    const debouncedAdminResultSearch = debounce((val) => {
+      STATE.adminResultSearch = val.toLowerCase().trim();
+      STATE.adminResultPage = 1;
+      renderAdminResultsListOnly();
+    }, 200);
+
+    function renderAdminProfilesListOnly() {
+      const container = document.getElementById("admin-profiles-list-container");
+      if (!container) return;
+      const q = STATE.adminProfileSearch;
+      const roleF = STATE.adminProfileRoleFilter;
+
+      const filtered = STATE.profiles.filter((p) => {
+        if (roleF !== "all" && p.role !== roleF) return false;
+        if (!q) return true;
+        return (
+          (p.name || "").toLowerCase().includes(q) ||
+          (p.id || "").toLowerCase().includes(q) ||
+          (p.username || "").toLowerCase().includes(q) ||
+          (p.detail || "").toLowerCase().includes(q)
+        );
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / STATE.adminPageSize));
+      if (STATE.adminProfilePage > totalPages) STATE.adminProfilePage = totalPages;
+      const start = (STATE.adminProfilePage - 1) * STATE.adminPageSize;
+      const slice = filtered.slice(start, start + STATE.adminPageSize);
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between text-xs text-slate-600 mb-2">
+          <span>Showing <strong>${slice.length}</strong> of <strong>${filtered.length}</strong> (Page ${STATE.adminProfilePage}/${totalPages})</span>
+          <div class="flex gap-1.5">
+            <button onclick="STATE.adminProfilePage=Math.max(1,STATE.adminProfilePage-1); renderAdminProfilesListOnly();" ${STATE.adminProfilePage <= 1 ? "disabled" : ""} class="px-2.5 py-1 rounded-lg bg-ivory border border-gold-400/50 font-bold disabled:opacity-40 cursor-pointer">Prev</button>
+            <button onclick="STATE.adminProfilePage++; renderAdminProfilesListOnly();" ${STATE.adminProfilePage >= totalPages ? "disabled" : ""} class="px-2.5 py-1 rounded-lg bg-ivory border border-gold-400/50 font-bold disabled:opacity-40 cursor-pointer">Next</button>
+          </div>
+        </div>
+        <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
+          ${
+            slice.length === 0
+              ? `<p class="text-center text-xs text-slate-500 py-5">No matching profile found.</p>`
+              : slice
+                  .map(
+                    (p) => `
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs p-3 rounded-xl bg-ivory border ${p.status === "pending" ? "border-amber-400 bg-amber-50/40" : "border-gold-200"}">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-9 h-9 rounded-xl bg-royal-900 text-gold-300 flex items-center justify-center font-bold overflow-hidden shrink-0">
+                        ${p.photo ? `<img src="${p.photo}" class="w-full h-full object-cover" />` : getInitials(p.name)}
+                      </div>
+                      <div class="min-w-0">
+                        <span class="font-bold px-2 py-0.5 rounded-full mr-1 ${p.role === "teacher" ? "bg-royal-900 text-gold-300" : "bg-emerald-100 text-emerald-900"}">${p.role.toUpperCase()}</span>
+                        ${p.status === "pending" ? `<span class="font-extrabold px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 mr-1">PENDING</span>` : ""}
+                        <strong class="text-royal-950">${p.name}</strong>
+                        <span class="font-mono text-[11px] text-royal-800 bg-gold-100 px-1.5 py-0.5 rounded ml-1">${p.id}</span>
+                        <p class="text-[11px] text-slate-500 truncate mt-0.5">User: <code>${p.username}</code> | Pass: <code>${p.password}</code> • ${p.detail}</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      ${p.status === "pending" ? `<button onclick="approveProfileById('${p.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold cursor-pointer">Approve</button>` : ""}
+                      <button onclick="startEditProfile('${p.id}')" class="px-2.5 py-1 rounded-lg bg-royal-50 hover:bg-royal-100 text-royal-800 font-bold cursor-pointer">Edit</button>
+                      <button onclick="deleteProfileById('${p.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-bold cursor-pointer">Remove</button>
+                    </div>
+                  </div>`
+                  )
+                  .join("")
+          }
+        </div>`;
+    }
+
+    function renderAdminFeesListOnly() {
+      const container = document.getElementById("admin-fees-list-container");
+      if (!container) return;
+      const q = STATE.adminFeeSearch;
+
+      const students = STATE.profiles.filter((p) => {
+        if (p.role !== "student" || p.status === "pending") return false;
+        if (!q) return true;
+        return (
+          (p.name || "").toLowerCase().includes(q) ||
+          (p.id || "").toLowerCase().includes(q) ||
+          (p.phone || "").includes(q) ||
+          (p.feeStatus || "").toLowerCase().includes(q)
+        );
+      });
+
+      const totalPages = Math.max(1, Math.ceil(students.length / STATE.adminPageSize));
+      if (STATE.adminFeePage > totalPages) STATE.adminFeePage = totalPages;
+      const start = (STATE.adminFeePage - 1) * STATE.adminPageSize;
+      const slice = students.slice(start, start + STATE.adminPageSize);
+
+      container.innerHTML = `
+        <div class="space-y-2 max-h-80 overflow-y-auto pr-1">
+          ${
+            slice.length === 0
+              ? `<p class="text-center text-xs text-slate-500 py-5">No matching student found.</p>`
+              : slice
+                  .map(
+                    (s) => `
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs p-3.5 rounded-xl bg-ivory border border-gold-200">
+                    <div>
+                      <strong class="text-royal-950">${s.name}</strong>
+                      <span class="font-mono text-royal-800 bg-gold-100 px-1.5 py-0.5 rounded ml-1">${s.id}</span>
+                      <span class="ml-1 px-2 py-0.5 rounded-full font-bold ${s.feeStatus === "Paid" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}">
+                        ${s.feeStatus || "Pending"} • ₹${s.feeAmount || 850}
+                      </span>
+                      <p class="text-[11px] text-slate-500 mt-0.5">${s.detail} • Parent WhatsApp: <strong>${s.phone || "N/A"}</strong></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                      <button onclick="sendMonthEndFeeAlertWhatsApp('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer">
+                        <i class="fa-brands fa-whatsapp mr-1"></i> Send Fee Alert
+                      </button>
+                      ${
+                        s.feeStatus === "Paid"
+                          ? `<button onclick="downloadFeeReceiptPDF('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-royal-900 text-gold-200 font-bold cursor-pointer"><i class="fa-solid fa-file-pdf mr-1"></i> PDF</button>`
+                          : `<button onclick="markFeePaidByAdmin('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-gold-200 hover:bg-gold-300 text-royal-950 font-bold cursor-pointer">Mark Paid</button>`
+                      }
+                    </div>
+                  </div>`
+                  )
+                  .join("")
+          }
+        </div>`;
+    }
+
+    function renderAdminResultsListOnly() {
+      const container = document.getElementById("admin-results-list-container");
+      if (!container) return;
+      const q = STATE.adminResultSearch;
+
+      const filtered = STATE.results.filter((r) => {
+        if (!q) return true;
+        return (
+          String(r.name || "").toLowerCase().includes(q) ||
+          String(r.roll || "").toLowerCase().includes(q) ||
+          String(r.class || "").toLowerCase().includes(q)
+        );
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / STATE.adminPageSize));
+      if (STATE.adminResultPage > totalPages) STATE.adminResultPage = totalPages;
+      const start = (STATE.adminResultPage - 1) * STATE.adminPageSize;
+      const slice = filtered.slice(start, start + STATE.adminPageSize);
+
+      container.innerHTML = `
+        <div class="overflow-x-auto max-h-72 overflow-y-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-royal-50 text-royal-900 uppercase sticky top-0">
+              <tr><th class="p-2">Class-Sec</th><th class="p-2">Roll</th><th class="p-2">Name</th><th class="p-2 text-right">Action</th></tr>
+            </thead>
+            <tbody class="divide-y divide-gold-200">
+              ${slice
+                .map(
+                  (r) => `
+                <tr>
+                  <td class="p-2 font-bold">${r.class}-${r.section}</td>
+                  <td class="p-2 font-mono">${r.roll}</td>
+                  <td class="p-2">${r.name}</td>
+                  <td class="p-2 text-right"><button onclick="deleteResultByKey('${r.class}','${r.section}','${r.roll}')" class="text-red-600 font-bold cursor-pointer">Delete</button></td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    function renderAdminPanel() {
+      const container = document.getElementById("admin-modal-content");
+      const logoutBtn = document.getElementById("admin-logout-btn");
+
+      if (!STATE.isAdminLoggedIn) {
+        logoutBtn.classList.add("hidden");
+        container.innerHTML = `
+          <div class="max-w-sm mx-auto bg-white p-6 rounded-3xl border-2 border-gold-400/60 shadow-md my-6">
+            <h4 class="font-royal text-xl font-extrabold text-royal-950 mb-1">Office Admin Sign In</h4>
+            <p class="text-xs text-slate-500 mb-4">Approve Student/Teacher profiles, manage fees, notices & results.</p>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-royal-900 mb-1">Admin Username</label>
+                <input id="adm-user" type="text" value="admin" required class="w-full rounded-xl border border-gold-400/60 px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-royal-900 mb-1">Admin Password</label>
+                <input id="adm-pass" type="password" value="ssvm@123" required class="w-full rounded-xl border border-gold-400/60 px-3.5 py-2.5 text-sm" />
+              </div>
+              <div class="text-xs bg-gold-100 text-royal-950 p-3 rounded-xl border border-gold-400/50">
+                <strong>Sample Demo Login:</strong> <code>admin</code> / <code>ssvm@123</code>
+              </div>
+              <button type="submit" class="w-full bg-royal-900 hover:bg-royal-800 text-gold-200 font-extrabold py-2.5 rounded-xl cursor-pointer">
+                Enter Digital Office
+              </button>
+            </form>
+          </div>`;
+        return;
+      }
+
+      logoutBtn.classList.remove("hidden");
+
+      const pendingProfiles = STATE.profiles.filter((p) => p.status === "pending");
+      const approvedTeachers = STATE.profiles.filter((p) => p.role === "teacher" && p.status !== "pending").length;
+      const approvedStudents = STATE.profiles.filter((p) => p.role === "student" && p.status !== "pending");
+      const paidCount = approvedStudents.filter((s) => s.feeStatus === "Paid").length;
+      const pendingFees = approvedStudents.length - paidCount;
+
+      const tabs = [
+        { id: "approvals", label: `Pending Approvals (${pendingProfiles.length})`, icon: "fa-user-check", highlight: pendingProfiles.length > 0 },
+        { id: "overview", label: "Branding & UPI", icon: "fa-sliders" },
+        { id: "profiles", label: `All Profiles (${STATE.profiles.length})`, icon: "fa-users-gear" },
+        { id: "fees", label: `Fees & Alerts (${pendingFees} Due)`, icon: "fa-indian-rupee-sign" },
+        { id: "notices", label: "Quick Notices", icon: "fa-bullhorn" },
+        { id: "results", label: `Excel Results (${STATE.results.length})`, icon: "fa-file-excel" },
+        { id: "leadership", label: "Leadership", icon: "fa-crown" },
+        { id: "gallery", label: "Gallery Photos", icon: "fa-images" },
+        { id: "enquiries", label: `Admissions (${STATE.enquiries.length})`, icon: "fa-file-pen" },
+      ];
+
+      let tabBody = "";
+
+      // TAB: PENDING PROFILE APPROVALS (STUDENT & TEACHER)
+      if (STATE.adminTab === "approvals") {
+        tabBody = `
+          <div class="bg-white p-5 rounded-2xl border-2 border-amber-400/70 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="font-extrabold text-royal-950 text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-user-check text-amber-600"></i> Pending Student & Teacher Profile Approvals
+                </h4>
+                <p class="text-[11px] text-slate-500">Jab tak aap yahan se <strong>Approve</strong> nahi karenge, na unki profile website par dikhegi aur na wo apne Username/Password se login kar payenge.</p>
+              </div>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full ${pendingProfiles.length ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-700"}">
+                ${pendingProfiles.length} Waiting
+              </span>
+            </div>
+
+            ${
+              pendingProfiles.length === 0
+                ? `<div class="text-center py-8 bg-ivory rounded-2xl border border-gold-200 text-xs text-slate-500">
+                     <i class="fa-solid fa-circle-check text-emerald-500 text-2xl mb-2 block"></i>
+                     All profile requests are approved! No pending requests right now.
+                   </div>`
+                : `<div class="space-y-3">
+                    ${pendingProfiles
+                      .map(
+                        (p) => `
+                      <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                        <div class="flex items-center gap-3">
+                          <div class="w-11 h-11 rounded-xl bg-royal-900 text-gold-300 flex items-center justify-center font-bold overflow-hidden shrink-0">
+                            ${p.photo ? `<img src="${p.photo}" class="w-full h-full object-cover" />` : getInitials(p.name)}
+                          </div>
+                          <div>
+                            <span class="font-extrabold px-2 py-0.5 rounded-full mr-1 ${p.role === "teacher" ? "bg-royal-900 text-gold-300" : "bg-emerald-700 text-white"}">
+                              ${p.role === "teacher" ? "TEACHER BADGE" : "STUDENT BADGE"}
+                            </span>
+                            <strong class="text-royal-950 text-sm">${p.name}</strong>
+                            <p class="text-[11px] text-slate-600 mt-0.5">${p.wing} • ${p.detail} • ${p.qual}</p>
+                            <p class="text-[11px] text-slate-500">Username: <code>${p.username}</code> | Mobile: <strong>${p.phone || "N/A"}</strong></p>
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                          <button onclick="approveProfileById('${p.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold cursor-pointer shadow-xs">
+                            <i class="fa-solid fa-check mr-1"></i> Approve Profile
+                          </button>
+                          <button onclick="deleteProfileById('${p.id}')" class="px-3.5 py-2 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 font-extrabold cursor-pointer">
+                            Reject
+                          </button>
+                        </div>
+                      </div>`
+                      )
+                      .join("")}
+                   </div>`
+            }
+          </div>`;
+      }
+
+      // TAB: BRANDING, LOGO UPLOAD & UPI SETTINGS
+      if (STATE.adminTab === "overview") {
+        tabBody = `
+          <form onsubmit="saveBrandingSettings(event)" class="bg-white p-5 rounded-2xl border border-gold-400/50 space-y-4">
+            <h4 class="font-extrabold text-royal-950 text-sm">School Logo Upload & UPI Fee Settings</h4>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2 bg-ivory p-4 rounded-2xl border border-dashed border-gold-500">
+                <label class="block text-xs font-bold text-royal-900 mb-1.5">Upload Your School Logo Photo (PNG/JPG)</label>
+                <input id="adm-logo-file" type="file" accept="image/*" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3.5 file:rounded-lg file:border-0 file:bg-royal-900 file:text-gold-200 file:font-bold cursor-pointer" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-royal-900 mb-1">School UPI ID</label>
+                <input id="adm-upi-id" type="text" required value="${STATE.settings.upiId}" class="w-full rounded-xl border border-gold-400/60 px-3 py-2 text-xs font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-royal-900 mb-1">School Office WhatsApp Number</label>
+                <input id="adm-wa-num" type="text" required value="${STATE.settings.officeWhatsapp}" class="w-full rounded-xl border border-gold-400/60 px-3 py-2 text-xs font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-royal-900 mb-1">Current Billing Month</label>
+                <input id="adm-bill-month" type="text" required value="${STATE.settings.currentMonth}" class="w-full rounded-xl border border-gold-400/60 px-3 py-2 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-royal-900 mb-1">Month-End Fee Due Date</label>
+                <input id="adm-due-date" type="text" required value="${STATE.settings.feeDueDate}" class="w-full rounded-xl border border-gold-400/60 px-3 py-2 text-xs" />
+              </div>
+            </div>
+            <button type="submit" class="bg-royal-900 hover:bg-royal-800 text-gold-200 font-extrabold text-xs px-5 py-2.5 rounded-xl cursor-pointer">
+              Save Logo & Office Settings
+            </button>
+          </form>`;
+      }
+
+      // TAB: ALL PROFILES
+      if (STATE.adminTab === "profiles") {
+        const editObj = STATE.editingProfileId ? STATE.profileById.get(STATE.editingProfileId.toUpperCase()) : null;
+        tabBody = `
+          <div class="space-y-5">
+            <div class="bg-white p-4 rounded-2xl border border-gold-400/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="font-extrabold text-royal-950 text-xs sm:text-sm"><i class="fa-solid fa-file-excel text-emerald-600 mr-1"></i> Bulk Upload Teachers / Students Excel</h4>
+                <p class="text-[11px] text-slate-500">Admin-uploaded profiles are auto-approved.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="downloadSampleProfilesExcel()" class="bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-xl cursor-pointer">Sample Excel</button>
+                <input id="excel-profiles-input" type="file" accept=".xlsx,.xls,.csv" class="text-xs max-w-[180px]" />
+                <button onclick="processProfilesExcelUpload()" class="bg-royal-900 text-gold-200 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">Upload</button>
+              </div>
+            </div>
+
+            <form onsubmit="saveProfileFromAdmin(event)" class="bg-white p-5 rounded-2xl border border-gold-400/50 grid sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-3 flex items-center justify-between">
+                <h4 class="font-extrabold text-royal-950 text-sm">${editObj ? `Edit Profile: ${editObj.id}` : "Add Approved Teacher or Student"}</h4>
+                ${editObj ? `<button type="button" onclick="STATE.editingProfileId=null; renderAdminPanel();" class="text-xs font-bold text-red-600 cursor-pointer">Cancel</button>` : ""}
+              </div>
+              <select id="adm-p-role" class="rounded-xl border border-gold-400/60 px-3 py-2 text-xs font-bold bg-white">
+                <option value="teacher" ${editObj?.role === "teacher" ? "selected" : ""}>Teacher (Teacher Badge)</option>
+                <option value="student" ${editObj?.role === "student" ? "selected" : ""}>Student (Student Badge)</option>
+              </select>
+              <input id="adm-p-id" type="text" required value="${editObj?.id || ""}" ${editObj ? "readonly" : ""} placeholder="ID (e.g. TCH-105 / STU-501)" class="rounded-xl border border-gold-400/60 px-3 py-2 text-xs" />
+              <input id="adm-p-name" type="text" required value="${editObj?.name || ""}" placeholder="Full Name" class="rounded-xl border border-gold-400/60 px-3 py-2 text-xs" />
+              <input id="adm-p-user" type="text" required value="${editObj?.username || ""}" placeholder="Unique Username" class="rounded-xl border border-gold-400/60 px-3 py-2 text-xs font-mono" />
+              <input id="adm-p-pass" type="text" required value="${editObj?.password || ""}" placeholder="Password" class="rounded-xl border border-gold-400/60 px-3 py-2 text-xs font-mono" />
+              <input id="adm-p-phone" type="text" value="${editObj?.phone || ""}" placeholder="WhatsApp / Mobile" class="rounded-xl border border-gold-400/60 px-3 py-2 text-xs" />
+              <select id="adm-p-wing" class="rounded-xl border border-gold-400/60 px-3 py-2 text-xs font-semibold bg-white">
+                <option value="Vidya Mandir" ${editObj?.wing === "Vidya Mandir" ? "selected" : ""}>Vidya Mandir</option>
+                <option value="Shishu Mandir" ${editObj?.wing === "Shishu Mandir" ? "selected" : ""}>Shishu Mandir</option>
+              </select>
+              <input id="adm-p-detail" type="text" required value="${editObj?.detail || ""}" placeholder="Subject OR Class/Sec/Roll" class="rounded-xl border border-gold-400/60 px-3 py-2 text-xs" />
+              <input id="adm-p-qual" type="text" required value="${editObj?.qual || ""}" placeholder="Qualification OR Father's Name" class="rounded-xl border border-gold-400/60 px-3 py-2 text-xs" />
+              <input id="adm-p-fee" type="number" value="${editObj?.feeAmount || 850}" placeholder="Monthly Fee (₹)" class="rounded-xl border border-gold-400/60 px-3 py-2 text-xs" />
+              <div class="sm:col-span-2">
+                <input id="adm-p-photo" type="file" accept="image/*" class="text-xs w-full file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-gold-200 file:text-royal-950 file:font-bold cursor-pointer" />
+              </div>
+              <button type="submit" class="sm:col-span-3 bg-royal-900 hover:bg-royal-800 text-gold-200 font-extrabold py-2.5 rounded-xl text-xs cursor-pointer">
+                ${editObj ? "Update Profile" : "+ Save & Auto-Approve Profile"}
+              </button>
+            </form>
+
+            <div class="bg-white p-4 rounded-2xl border border-gold-400/50 space-y-3">
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" value="${STATE.adminProfileSearch}" oninput="debouncedAdminProfileSearch(this.value)"
+                  placeholder="Search any Teacher or Student by Name, ID, Username..."
+                  class="flex-1 rounded-xl border border-gold-400/60 px-3.5 py-2 text-xs" />
+                <select onchange="STATE.adminProfileRoleFilter=this.value; STATE.adminProfilePage=1; renderAdminProfilesListOnly();" class="rounded-xl border border-gold-400/60 px-3 py-2 text-xs font-bold bg-ivory">
+                  <option value="all" ${STATE.adminProfileRoleFilter === "all" ? "selected" : ""}>All (${STATE.profiles.length})</option>
+                  <option value="teacher" ${STATE.adminProfileRoleFilter === "teacher" ? "selected" : ""}>Teachers</option>
+                  <option value="student" ${STATE.adminProfileRoleFilter === "student" ? "selected" : ""}>Students</option>
+                </select>
+              </div>
+              <div id="admin-profiles-list-container"></div>
+            </div>
+          </div>`;
+      }
+
+      // TAB: FEES
+      if (STATE.adminTab === "fees") {
+        tabBody = `
+          <div class="bg-white p-5 rounded-2xl border border-gold-400/50 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h4 class="font-extrabold text-royal-950 text-sm">Month-End Student Fee Manager (${STATE.settings.currentMonth})</h4>
+                <p class="text-[11px] text-slate-500">Send WhatsApp Fee Reminder with UPI instructions or download official PDF receipt.</p>
+              </div>
+              <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-xl">Paid: ${paidCount} | Pending: ${pendingFees}</span>
+            </div>
+            <input type="text" value="${STATE.adminFeeSearch}" oninput="debouncedAdminFeeSearch(this.value)"
+              placeholder="Search student by Name, ID, Mobile, or Pending/Paid..."
+              class="w-full rounded-xl border border-gold-400/60 px-3.5 py-2 text-xs" />
+            <div id="admin-fees-list-container"></div>
+          </div>`;
+      }
+
+      // TAB: NOTICES
+      if (STATE.adminTab === "notices") {
+        tabBody = `
+          <div class="space-y-4">
+            <form onsubmit="addNoticeFromAdmin(event)" class="bg-white p-5 rounded-2xl border border-gold-400/50 space-y-3">
+              <h4 class="font-extrabold text-royal-950 text-sm">Publish Instant Notice</h4>
+              <input id="adm-ntc-title" type="text" required placeholder="Write school notice / holiday / exam update..." class="w-full rounded-xl border border-gold-400/60 px-3.5 py-2.5 text-xs" />
+              <div class="flex items-center justify-between">
+                <label class="inline-flex items-center gap-2 text-xs font-bold text-royal-900">
+                  <input id="adm-ntc-urgent" type="checkbox" class="rounded" /> Mark as Urgent
+                </label>
+                <button type="submit" class="bg-royal-900 text-gold-200 font-extrabold text-xs px-5 py-2 rounded-xl cursor-pointer">Publish Live</button>
+              </div>
+            </form>
+            <div class="bg-white p-4 rounded-2xl border border-gold-400/50 space-y-2">
+              ${STATE.notices
+                .map(
+                  (n) => `
+                <div class="flex items-center justify-between gap-2 text-xs p-3 rounded-xl bg-ivory border border-gold-200">
+                  <div><strong>[${n.date}]</strong> ${n.title}</div>
+                  <button onclick="deleteNotice('${n.id}')" class="text-red-600 font-bold shrink-0 cursor-pointer">Remove</button>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </div>`;
+      }
+
+      // TAB: RESULTS
+      if (STATE.adminTab === "results") {
+        tabBody = `
+          <div class="space-y-4">
+            <div class="bg-white p-5 rounded-2xl border border-gold-400/50 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-extrabold text-royal-950 text-sm">Bulk Upload Results via Excel (.xlsx / .csv)</h4>
+                  <p class="text-[11px] text-slate-500">Columns: Class, Section, Roll, Name, Father, Wing, Hindi, English, Maths, Science, SocialScience</p>
+                </div>
+                <button onclick="downloadSampleResultsExcel()" class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">Sample Results Excel</button>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="excel-results-input" type="file" accept=".xlsx,.xls,.csv" class="text-xs flex-1" />
+                <button onclick="processResultsExcelUpload()" class="bg-royal-900 text-gold-200 text-xs font-extrabold px-5 py-2 rounded-xl cursor-pointer">Upload & Publish Results</button>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-gold-400/50 space-y-3">
+              <input type="text" value="${STATE.adminResultSearch}" oninput="debouncedAdminResultSearch(this.value)" placeholder="Search published result by Roll, Name, or Class..." class="w-full rounded-xl border border-gold-400/60 px-3.5 py-2 text-xs" />
+              <div id="admin-results-list-container"></div>
+            </div>
+          </div>`;
+      }
+
+      // TAB: LEADERSHIP
+      if (STATE.adminTab === "leadership") {
+        const L = STATE.leadership;
+        tabBody = `
+          <form onsubmit="saveLeadershipFromAdmin(event)" class="bg-white p-5 rounded-2xl border border-gold-400/50 grid sm:grid-cols-2 gap-4 text-xs">
+            <div class="p-3.5 rounded-2xl bg-ivory border border-gold-200 space-y-2">
+              <h5 class="font-extrabold text-royal-900">1. Manager (प्रबंधक)</h5>
+              <input id="ed-mgr-name" value="${L.manager.name}" class="w-full rounded-lg border px-2.5 py-1.5" placeholder="Name" />
+              <input id="ed-mgr-qual" value="${L.manager.qual}" class="w-full rounded-lg border px-2.5 py-1.5" placeholder="Qualification" />
+              <textarea id="ed-mgr-msg" rows="2" class="w-full rounded-lg border px-2.5 py-1.5">${L.manager.msg}</textarea>
+              <input id="ed-mgr-photo" type="file" accept="image/*" class="text-[11px] w-full" />
+            </div>
+            <div class="p-3.5 rounded-2xl bg-ivory border border-gold-200 space-y-2">
+              <h5 class="font-extrabold text-royal-900">2. Director (निदेशक)</h5>
+              <input id="ed-dir-name" value="${L.director.name}" class="w-full rounded-lg border px-2.5 py-1.5" placeholder="Name" />
+              <input id="ed-dir-qual" value="${L.director.qual}" class="w-full rounded-lg border px-2.5 py-1.5" placeholder="Qualification" />
+              <textarea id="ed-dir-msg" rows="2" class="w-full rounded-lg border px-2.5 py-1.5">${L.director.msg}</textarea>
+              <input id="ed-dir-photo" type="file" accept="image/*" class="text-[11px] w-full" />
+            </div>
+            <div class="p-3.5 rounded-2xl bg-ivory border border-gold-200 space-y-2">
+              <h5 class="font-extrabold text-royal-900">3A. Shishu Mandir Principal</h5>
+              <input id="ed-shishu-name" value="${L.shishuPrincipal.name}" class="w-full rounded-lg border px-2.5 py-1.5" placeholder="Name" />
+              <input id="ed-shishu-qual" value="${L.shishuPrincipal.qual}" class="w-full rounded-lg border px-2.5 py-1.5" placeholder="Qualification" />
+              <textarea id="ed-shishu-msg" rows="2" class="w-full rounded-lg border px-2.5 py-1.5">${L.shishuPrincipal.msg}</textarea>
+              <input id="ed-shishu-photo" type="file" accept="image/*" class="text-[11px] w-full" />
+            </div>
+            <div class="p-3.5 rounded-2xl bg-ivory border border-gold-200 space-y-2">
+              <h5 class="font-extrabold text-royal-900">3B. Vidya Mandir Principal</h5>
+              <input id="ed-vidya-name" value="${L.vidyaPrincipal.name}" class="w-full rounded-lg border px-2.5 py-1.5" placeholder="Name" />
+              <input id="ed-vidya-qual" value="${L.vidyaPrincipal.qual}" class="w-full rounded-lg border px-2.5 py-1.5" placeholder="Qualification" />
+              <textarea id="ed-vidya-msg" rows="2" class="w-full rounded-lg border px-2.5 py-1.5">${L.vidyaPrincipal.msg}</textarea>
+              <input id="ed-vidya-photo" type="file" accept="image/*" class="text-[11px] w-full" />
+            </div>
+            <button type="submit" class="sm:col-span-2 bg-royal-900 text-gold-200 font-extrabold py-2.5 rounded-xl cursor-pointer">Save Leadership Details & Photos</button>
+          </form>`;
+      }
+
+      // TAB: GALLERY
+      if (STATE.adminTab === "gallery") {
+        tabBody = `
+          <div class="space-y-4">
+            <form onsubmit="addGalleryFromAdmin(event)" class="bg-white p-5 rounded-2xl border border-gold-400/50 grid sm:grid-cols-3 gap-3">
+              <h4 class="sm:col-span-3 font-extrabold text-royal-950 text-sm">Upload School Campus / Event Photo</h4>
+              <input id="adm-gal-title" type="text" required placeholder="Photo Title (e.g. Science Lab)" class="rounded-xl border border-gold-400/60 px-3 py-2 text-xs" />
+              <input id="adm-gal-cat" type="text" value="Campus" placeholder="Category" class="rounded-xl border border-gold-400/60 px-3 py-2 text-xs" />
+              <input id="adm-gal-file" type="file" accept="image/*" required class="text-xs" />
+              <button type="submit" class="sm:col-span-3 bg-royal-900 text-gold-200 font-extrabold py-2.5 rounded-xl text-xs cursor-pointer">+ Add Photo to School Gallery</button>
+            </form>
+            <div class="grid sm:grid-cols-3 gap-3">
+              ${STATE.gallery
+                .map(
+                  (g) => `
+                <div class="bg-white p-2.5 rounded-2xl border border-gold-300 text-xs">
+                  <img src="${g.url}" class="w-full h-28 object-cover rounded-xl mb-2" />
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold truncate">${g.title}</span>
+                    <button onclick="deleteGallery('${g.id}')" class="text-red-600 font-bold cursor-pointer">Remove</button>
+                  </div>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </div>`;
+      }
+
+      // TAB: ADMISSION REQUESTS
+      if (STATE.adminTab === "enquiries") {
+        tabBody = `
+          <div class="bg-white p-5 rounded-2xl border border-gold-400/50 space-y-3">
+            <h4 class="font-extrabold text-royal-950 text-sm">Online Admission Requests (${STATE.enquiries.length})</h4>
+            <div class="space-y-2.5 max-h-80 overflow-y-auto">
+              ${STATE.enquiries
+                .map(
+                  (q) => `
+                <div class="p-3.5 rounded-xl bg-ivory border border-gold-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <strong class="text-royal-950">${q.name}</strong> (Father: ${q.father}) • <span class="font-bold text-gold-700">${q.targetClass}</span>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Date: ${q.date} • Mobile: <strong>${q.phone}</strong> • ${q.msg}</p>
+                  </div>
+                  <a href="https://wa.me/91${String(q.phone).replace(/\D/g, "")}?text=${encodeURIComponent(`Namaste, SSVM Inter College Gonda se aapke bacche ${q.name} ke admission request ke sambandh mein sampark kiya ja raha hai.`)}" target="_blank"
+                    class="shrink-0 bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-lg inline-flex items-center gap-1">
+                    <i class="fa-brands fa-whatsapp"></i> Contact Parent
+                  </a>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </div>`;
+      }
+
+      container.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+          <div class="bg-white p-3 rounded-2xl border ${pendingProfiles.length ? "border-red-400 bg-red-50/40" : "border-gold-400/50"}">
+            <p class="text-[10px] font-bold uppercase text-slate-500">Pending Approvals</p>
+            <p class="font-royal text-xl font-extrabold ${pendingProfiles.length ? "text-red-600" : "text-emerald-700"}">${pendingProfiles.length}</p>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border border-gold-400/50">
+            <p class="text-[10px] font-bold uppercase text-slate-500">Approved Teachers</p>
+            <p class="font-royal text-xl font-extrabold text-royal-900">${approvedTeachers}</p>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border border-gold-400/50">
+            <p class="text-[10px] font-bold uppercase text-slate-500">Approved Students</p>
+            <p class="font-royal text-xl font-extrabold text-emerald-700">${approvedStudents.length}</p>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border border-gold-400/50">
+            <p class="text-[10px] font-bold uppercase text-slate-500">Admission Requests</p>
+            <p class="font-royal text-xl font-extrabold text-indigo-800">${STATE.enquiries.length}</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 mb-5">
+          ${tabs
+            .map(
+              (t) => `
+            <button onclick="setAdminTab('${t.id}')" class="px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition ${
+              STATE.adminTab === t.id
+                ? "bg-royal-900 text-gold-200 shadow"
+                : t.highlight
+                ? "bg-amber-100 border border-amber-400 text-amber-950 hover:bg-amber-200"
+                : "bg-white border border-gold-400/40 text-royal-900 hover:bg-gold-100"
+            }">
+              <i class="fa-solid ${t.icon}"></i> ${t.label}
+            </button>`
+            )
+            .join("")}
+        </div>
+        ${tabBody}`;
+
+      if (STATE.adminTab === "profiles") renderAdminProfilesListOnly();
+      if (STATE.adminTab === "fees") renderAdminFeesListOnly();
+      if (STATE.adminTab === "results") renderAdminResultsListOnly();
+    }
+
+    /*************************************************************************
+     * 10. CRUD & EXCEL HANDLERS
+     *************************************************************************/
+    async function saveProfileRecord(profileObj) {
+      const docId = profileObj.id.replace(/[^a-zA-Z0-9_-]/g, "_");
+      if (db && currentUser) {
+        await setDoc(getPublicDoc("profiles", docId), profileObj);
+      } else {
+        const idx = STATE.profiles.findIndex((p) => p.id.toUpperCase() === profileObj.id.toUpperCase());
+        if (idx >= 0) STATE.profiles[idx] = { ...profileObj, _docId: docId };
+        else STATE.profiles.unshift({ ...profileObj, _docId: docId });
+        rebuildProfileIndexes();
+        renderTeachers();
+      }
+    }
+
+    async function saveBrandingSettings(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById("adm-logo-file");
+      let logoUrl = STATE.settings.logoUrl;
+      if (fileInput.files && fileInput.files[0]) {
+        logoUrl = await compressImageFile(fileInput.files[0], 240, 0.8);
+      }
+      const updated = {
+        logoUrl,
+        upiId: document.getElementById("adm-upi-id").value.trim(),
+        upiPayeeName: "SSVM Inter College Gonda",
+        officeWhatsapp: document.getElementById("adm-wa-num").value.trim(),
+        currentMonth: document.getElementById("adm-bill-month").value.trim(),
+        feeDueDate: document.getElementById("adm-due-date").value.trim(),
+      };
+      STATE.settings = updated;
+      if (db && currentUser) {
+        await setDoc(getPublicDoc("settings", "main"), updated);
+      }
+      renderBranding();
+      showToast("School Logo & Office Settings saved!", "success");
+    }
+
+    async function saveProfileFromAdmin(e) {
+      e.preventDefault();
+      const id = document.getElementById("adm-p-id").value.trim().toUpperCase();
+      const existing = STATE.profileById.get(id);
+      const photoInput = document.getElementById("adm-p-photo");
+      let photo = existing?.photo || "";
+      if (photoInput.files && photoInput.files[0]) {
+        photo = await compressImageFile(photoInput.files[0], 260, 0.72);
+      }
+
+      const obj = {
+        id,
+        role: document.getElementById("adm-p-role").value,
+        status: "approved", // Admin-created profiles are automatically approved
+        name: document.getElementById("adm-p-name").value.trim(),
+        username: document.getElementById("adm-p-user").value.trim().toLowerCase(),
+        password: document.getElementById("adm-p-pass").value.trim(),
+        phone: document.getElementById("adm-p-phone").value.trim(),
+        wing: document.getElementById("adm-p-wing").value,
+        detail: document.getElementById("adm-p-detail").value.trim(),
+        qual: document.getElementById("adm-p-qual").value.trim(),
+        photo,
+        feeAmount: Number(document.getElementById("adm-p-fee").value || 850),
+        feeMonth: existing?.feeMonth || STATE.settings.currentMonth,
+        feeStatus: existing?.feeStatus || "Pending",
+        feeReceiptNo: existing?.feeReceiptNo || "",
+        feePaidDate: existing?.feePaidDate || "",
+        feeTxnId: existing?.feeTxnId || "",
+        createdAt: existing?.createdAt || Date.now(),
+      };
+
+      await saveProfileRecord(obj);
+      STATE.editingProfileId = null;
+      renderAdminPanel();
+      showToast("Profile saved & approved!", "success");
+    }
+
+    function startEditProfile(id) {
+      STATE.editingProfileId = id;
+      renderAdminPanel();
+    }
+
+    async function deleteProfileById(id) {
+      const idx = STATE.profiles.findIndex((p) => p.id.toUpperCase() === id.toUpperCase());
+      if (idx < 0) return;
+      const target = STATE.profiles[idx];
+      if (db && currentUser && target._docId) {
+        await deleteDoc(getPublicDoc("profiles", target._docId));
+      } else {
+        STATE.profiles.splice(idx, 1);
+        rebuildProfileIndexes();
+        renderTeachers();
+        renderAdminPanel();
+      }
+      showToast("Profile removed.", "info");
+    }
+
+    async function markFeePaidByAdmin(studentId) {
+      const stu = STATE.profileById.get(studentId.toUpperCase());
+      if (!stu) return;
+      const updated = {
+        ...stu,
+        feeStatus: "Paid",
+        feeReceiptNo: `SSVM-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`,
+        feePaidDate: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+        feeTxnId: "OFFICE-CASH/UPI",
+      };
+      await saveProfileRecord(updated);
+      renderAdminPanel();
+      showToast(`Marked PAID for ${stu.name}. PDF Receipt ready!`, "success");
+    }
+
+    async function addNoticeFromAdmin(e) {
+      e.preventDefault();
+      const obj = {
+        id: "ntc_" + Date.now(),
+        date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+        title: document.getElementById("adm-ntc-title").value.trim(),
+        urgent: document.getElementById("adm-ntc-urgent").checked,
+        createdAt: Date.now(),
+      };
+      if (db && currentUser) {
+        await setDoc(getPublicDoc("notices", obj.id), obj);
+      } else {
+        STATE.notices.unshift(obj);
+        renderNotices();
+        renderAdminPanel();
+      }
+      showToast("Notice published live!", "success");
+    }
+
+    async function deleteNotice(id) {
+      if (db && currentUser) {
+        await deleteDoc(getPublicDoc("notices", id));
+      } else {
+        STATE.notices = STATE.notices.filter((n) => n.id !== id);
+        renderNotices();
+        renderAdminPanel();
+      }
+      showToast("Notice deleted.", "info");
+    }
+
+    async function saveLeadershipFromAdmin(e) {
+      e.preventDefault();
+      const L = structuredClone(STATE.leadership);
+      const readPhoto = async (id, fallback) => {
+        const f = document.getElementById(id)?.files?.[0];
+        return f ? await compressImageFile(f, 260, 0.75) : fallback;
+      };
+
+      L.manager = {
+        name: document.getElementById("ed-mgr-name").value.trim(),
+        qual: document.getElementById("ed-mgr-qual").value.trim(),
+        msg: document.getElementById("ed-mgr-msg").value.trim(),
+        photo: await readPhoto("ed-mgr-photo", L.manager.photo),
+      };
+      L.director = {
+        name: document.getElementById("ed-dir-name").value.trim(),
+        qual: document.getElementById("ed-dir-qual").value.trim(),
+        msg: document.getElementById("ed-dir-msg").value.trim(),
+        photo: await readPhoto("ed-dir-photo", L.director.photo),
+      };
+      L.shishuPrincipal = {
+        name: document.getElementById("ed-shishu-name").value.trim(),
+        qual: document.getElementById("ed-shishu-qual").value.trim(),
+        msg: document.getElementById("ed-shishu-msg").value.trim(),
+        photo: await readPhoto("ed-shishu-photo", L.shishuPrincipal.photo),
+      };
+      L.vidyaPrincipal = {
+        name: document.getElementById("ed-vidya-name").value.trim(),
+        qual: document.getElementById("ed-vidya-qual").value.trim(),
+        msg: document.getElementById("ed-vidya-msg").value.trim(),
+        photo: await readPhoto("ed-vidya-photo", L.vidyaPrincipal.photo),
+      };
+
+      STATE.leadership = L;
+      if (db && currentUser) {
+        await setDoc(getPublicDoc("leadership", "main"), L);
+      }
+      renderLeadership();
+      showToast("Leadership details & photos updated!", "success");
+    }
+
+    async function addGalleryFromAdmin(e) {
+      e.preventDefault();
+      const f = document.getElementById("adm-gal-file").files[0];
+      if (!f) return;
+      const url = await compressImageFile(f, 640, 0.72);
+      const obj = {
+        id: "gal_" + Date.now(),
+        title: document.getElementById("adm-gal-title").value.trim(),
+        category: document.getElementById("adm-gal-cat").value.trim() || "Campus",
+        url,
+        createdAt: Date.now(),
+      };
+      if (db && currentUser) {
+        await setDoc(getPublicDoc("gallery", obj.id), obj);
+      } else {
+        STATE.gallery.unshift(obj);
+        renderGallery();
+        renderAdminPanel();
+      }
+      showToast("Photo added to School Gallery!", "success");
+    }
+
+    async function deleteGallery(id) {
+      if (db && currentUser) {
+        await deleteDoc(getPublicDoc("gallery", id));
+      } else {
+        STATE.gallery = STATE.gallery.filter((g) => g.id !== id);
+        renderGallery();
+        renderAdminPanel();
+      }
+      showToast("Photo removed from gallery.", "info");
+    }
+
+    function downloadSampleProfilesExcel() {
+      const rows = [
+        { ID: "TCH-105", Role: "teacher", Username: "suresh_chem", Password: "TCH@105", Name: "Acharya Suresh Pandey", Wing: "Vidya Mandir", Detail: "Chemistry (11-12)", Qual: "M.Sc., B.Ed.", Phone: "9415011105", FeeAmount: 0 },
+        { ID: "STU-301", Role: "student", Username: "aditya301", Password: "STU@301", Name: "Aditya Verma", Wing: "Vidya Mandir", Detail: "Class 10 • Sec B • Roll 301", Qual: "Father: Shri Rajesh Verma", Phone: "9839000301", FeeAmount: 850 },
+      ];
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Profiles");
+      XLSX.writeFile(wb, "SSVM_Profiles_Template.xlsx");
+    }
+
+    function processProfilesExcelUpload() {
+      const file = document.getElementById("excel-profiles-input").files[0];
+      if (!file) return showToast("Please select an Excel file first.", "error");
+      const reader = new FileReader();
+      reader.onload = async (evt) => {
+        try {
+          const wb = XLSX.read(new Uint8Array(evt.target.result), { type: "array" });
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+          let count = 0;
+          for (const row of rows) {
+            const n = {};
+            Object.keys(row).forEach((k) => (n[k.toLowerCase().trim()] = row[k]));
+            if (!n.id || !n.name) continue;
+            const role = String(n.role || "student").toLowerCase() === "teacher" ? "teacher" : "student";
+            await saveProfileRecord({
+              id: String(n.id).trim().toUpperCase(),
+              role,
+              status: "approved",
+              username: String(n.username || generateUsernameFromName(n.name)).trim().toLowerCase(),
+              password: String(n.password || generateSuggestedPassword(n.name)).trim(),
+              name: String(n.name).trim(),
+              wing: String(n.wing || "Vidya Mandir").trim(),
+              detail: String(n.detail || "—").trim(),
+              qual: String(n.qual || "—").trim(),
+              phone: String(n.phone || "").trim(),
+              photo: "",
+              feeAmount: Number(n.feeamount || 850),
+              feeMonth: STATE.settings.currentMonth,
+              feeStatus: "Pending",
+              createdAt: Date.now() + count,
+            });
+            count++;
+          }
+          renderAdminPanel();
+          showToast(`${count} profiles uploaded & approved!`, "success");
+        } catch (err) {
+          console.error(err);
+          showToast("Error reading Excel file.", "error");
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function downloadSampleResultsExcel() {
+      const rows = [
+        { Class: 10, Section: "A", Roll: 102, Name: "Priya Singh", Father: "Shri Ajay Singh", Wing: "Vidya Mandir", Hindi: 90, English: 88, Maths: 92, Science: 89, SocialScience: 91 },
+      ];
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Results");
+      XLSX.writeFile(wb, "SSVM_Results_Template.xlsx");
+    }
+
+    function processResultsExcelUpload() {
+      const file = document.getElementById("excel-results-input").files[0];
+      if (!file) return showToast("Please select a Results Excel file first.", "error");
+      const reader = new FileReader();
+      reader.onload = async (evt) => {
+        try {
+          const wb = XLSX.read(new Uint8Array(evt.target.result), { type: "array" });
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+          let count = 0;
+          for (const row of rows) {
+            const n = {};
+            Object.keys(row).forEach((k) => (n[k.toLowerCase().trim()] = row[k]));
+            if (!n.class || !n.roll || !n.name) continue;
+            const subjects = [];
+            ["hindi", "english", "maths", "science", "socialscience", "physics", "chemistry"].forEach((sub) => {
+              if (n[sub] !== undefined && n[sub] !== "") {
+                subjects.push({ name: sub.charAt(0).toUpperCase() + sub.slice(1), max: 100, marks: Number(n[sub]) });
+              }
+            });
+            const rec = {
+              class: String(n.class).trim(),
+              section: String(n.section || "A").trim().toUpperCase(),
+              roll: String(n.roll).trim(),
+              name: String(n.name).trim(),
+              father: String(n.father || "—").trim(),
+              wing: String(n.wing || "Vidya Mandir").trim(),
+              subjects,
+            };
+            const docId = `${rec.class}_${rec.section}_${rec.roll}`;
+            if (db && currentUser) {
+              await setDoc(getPublicDoc("results", docId), rec);
+            } else {
+              const idx = STATE.results.findIndex((r) => `${r.class}_${r.section}_${r.roll}` === docId);
+              if (idx >= 0) STATE.results[idx] = { ...rec, _docId: docId };
+              else STATE.results.push({ ...rec, _docId: docId });
+            }
+            count++;
+          }
+          rebuildResultIndex();
+          renderAdminPanel();
+          showToast(`${count} student results published!`, "success");
+        } catch (err) {
+          console.error(err);
+          showToast("Error reading Results Excel.", "error");
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    async function deleteResultByKey(cls, sec, roll) {
+      const docId = `${cls}_${sec}_${roll}`;
+      if (db && currentUser) {
+        await deleteDoc(getPublicDoc("results", docId));
+      } else {
+        STATE.results = STATE.results.filter((r) => `${r.class}_${r.section}_${r.roll}` !== docId);
+        rebuildResultIndex();
+        renderAdminPanel();
+      }
+      showToast("Result removed.", "info");
+    }
+
+    /*************************************************************************
+     * 11. FIREBASE CLOUD SYNC
+     *************************************************************************/
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "ssvm-gonda-portal";
+
+    function getPublicCol(name) {
+      return collection(db, "artifacts", appId, "public", "data", name);
+    }
+    function getPublicDoc(name, id) {
+      return doc(db, "artifacts", appId, "public", "data", name, id);
+    }
+
+    async function initCloudStorage() {
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+        if (!currentUser) return;
+
+        onSnapshot(
+          getPublicDoc("settings", "main"),
+          (snap) => {
+            if (snap.exists()) {
+              STATE.settings = { ...DEFAULT_SETTINGS, ...snap.data() };
+              renderBranding();
+            }
+          },
+          (err) => console.error("Settings sync error:", err)
+        );
+
+        onSnapshot(
+          getPublicDoc("leadership", "main"),
+          (snap) => {
+            if (snap.exists()) {
+              STATE.leadership = snap.data();
+              renderLeadership();
+            }
+          },
+          (err) => console.error("Leadership sync error:", err)
+        );
+
+        onSnapshot(
+          getPublicCol("notices"),
+          (snap) => {
+            if (!snap.empty) {
+              const list = [];
+              snap.forEach((d) => list.push({ ...d.data(), id: d.id }));
+              list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              STATE.notices = list;
+              renderNotices();
+            }
+          },
+          (err) => console.error("Notices sync error:", err)
+        );
+
+        onSnapshot(
+          getPublicCol("profiles"),
+          (snap) => {
+            if (!snap.empty) {
+              const list = [];
+              snap.forEach((d) => list.push({ ...d.data(), _docId: d.id }));
+              list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              STATE.profiles = list;
+              rebuildProfileIndexes();
+              renderTeachers();
+              if (STATE.isAdminLoggedIn) renderAdminPanel();
+            }
+          },
+          (err) => console.error("Profiles sync error:", err)
+        );
+
+        onSnapshot(
+          getPublicCol("results"),
+          (snap) => {
+            if (!snap.empty) {
+              const list = [];
+              snap.forEach((d) => list.push({ ...d.data(), _docId: d.id }));
+              STATE.results = list;
+              rebuildResultIndex();
+            }
+          },
+          (err) => console.error("Results sync error:", err)
+        );
+
+        onSnapshot(
+          getPublicCol("gallery"),
+          (snap) => {
+            if (!snap.empty) {
+              const list = [];
+              snap.forEach((d) => list.push({ ...d.data(), id: d.id }));
+              list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              STATE.gallery = list;
+              renderGallery();
+            }
+          },
+          (err) => console.error("Gallery sync error:", err)
+        );
+
+        onSnapshot(
+          getPublicCol("enquiries"),
+          (snap) => {
+            if (!snap.empty) {
+              const list = [];
+              snap.forEach((d) => list.push({ ...d.data(), id: d.id }));
+              list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              STATE.enquiries = list;
+            }
+          },
+          (err) => console.error("Enquiries sync error:", err)
+        );
+      } catch (err) {
+        console.error("Cloud init fallback:", err);
+      }
+    }
+
+    /*************************************************************************
+     * 12. EXPOSE GLOBAL HANDLERS & INITIALIZE
+     *************************************************************************/
+    Object.assign(window, {
+      STATE,
+      toggleLanguage,
+      toggleSidebar,
+      openAuthModal,
+      closeAuthModal,
+      renderAuthModal,
+      logoutMember,
+      updateRegRoleLabels,
+      autoSuggestCredentials,
+      handleMemberLogin,
+      handleProfileRegister,
+      confirmStudentFeePayment,
+      downloadFeeReceiptPDF,
+      sendReceiptOnWhatsApp,
+      sendMonthEndFeeAlertWhatsApp,
+      fillDemoResult,
+      handleResultSearch,
+      handleAdmissionSubmit,
+      debouncedRenderTeachers,
+      renderTeachers,
+      changePublicTeacherPage,
+      openAdminModal,
+      closeAdminModal,
+      handleAdminLogin,
+      logoutAdmin,
+      setAdminTab,
+      approveProfileById,
+      debouncedAdminProfileSearch,
+      debouncedAdminFeeSearch,
+      debouncedAdminResultSearch,
+      renderAdminProfilesListOnly,
+      renderAdminFeesListOnly,
+      renderAdminResultsListOnly,
+      saveBrandingSettings,
+      saveProfileFromAdmin,
+      startEditProfile,
+      deleteProfileById,
+      markFeePaidByAdmin,
+      addNoticeFromAdmin,
+      deleteNotice,
+      saveLeadershipFromAdmin,
+      addGalleryFromAdmin,
+      deleteGallery,
+      downloadSampleProfilesExcel,
+      processProfilesExcelUpload,
+      downloadSampleResultsExcel,
+      processResultsExcelUpload,
+      deleteResultByKey,
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      rebuildProfileIndexes();
+      rebuildResultIndex();
+      applyLanguage();
+      renderBranding();
+      renderLeadership();
+      renderNotices();
+      renderTeachers();
+      renderGallery();
+      initCloudStorage();
+    });
+  </script>
+</body>
+</html>
